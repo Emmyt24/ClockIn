@@ -1,4 +1,3 @@
-import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:clockin/core/database/app_database.dart';
@@ -31,27 +30,10 @@ void main() {
     expect(profiles.first.ratingSum, BigInt.from(24));
   });
 
-  test('DraftReview can be saved for offline use and retrieved', () async {
-    await db.into(db.draftReviews).insert(
-      DraftReviewsCompanion.insert(
-        workerAddress: '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM',
-        jobId: 'job-plumbing-101',
-        rating: 5,
-        notes: const Value('Punctual and great craftmanship'),
-      ),
-    );
-
-    final drafts = await db.select(db.draftReviews).get();
-    expect(drafts.length, 1);
-    expect(drafts.first.jobId, 'job-plumbing-101');
-    expect(drafts.first.status, 'draft');
-    expect(drafts.first.rating, 5);
-  });
-
-  test('migration from schema v10 to v13 executes cleanly without duplicate columns', () async {
+  test('migration from schema v10 to v14 executes cleanly without duplicate columns', () async {
     final migrator = db.createMigrator();
-    // Simulate upgrading an existing v10 database to v13
-    await db.migration.onUpgrade(migrator, 10, 13);
+    // Simulate upgrading an existing v10 database to v14
+    await db.migration.onUpgrade(migrator, 10, 14);
 
     // Verify both tables and columns exist and can be queried
     final submissions = await db.select(db.deliverableSubmissions).get();
@@ -59,6 +41,16 @@ void main() {
 
     final keys = await db.select(db.userEncryptionKeys).get();
     expect(keys, isEmpty);
+  });
+
+  test('upgrade to v14 drops the legacy draft_reviews table', () async {
+    await db.customStatement('CREATE TABLE draft_reviews (id INTEGER PRIMARY KEY)');
+    await db.migration.onUpgrade(db.createMigrator(), 13, 14);
+
+    final rows = await db.customSelect(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='draft_reviews'",
+    ).get();
+    expect(rows, isEmpty);
   });
 
   test('PRAGMA table_info can be queried via customSelect', () async {

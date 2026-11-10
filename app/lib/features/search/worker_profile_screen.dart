@@ -27,7 +27,7 @@ import '../contracts/create_contract_screen.dart';
 ///   / "On-Chain · Verified" (same pattern as MyProfileScreen's hero
 ///   card). This program has no completion-percentage or epoch-attestation
 ///   concept for a worker — `total_jobs` simply *is* the review count
-///   (every `submit_review` increments it by exactly 1; there's no
+///   (every settled contract increments it by exactly 1; there's no
 ///   separate "mark complete" step), so a completion percentage isn't a
 ///   real, independently-measurable fact here.
 /// - Review comments ("Very professional...") are entirely fabricated —
@@ -43,14 +43,9 @@ import '../contracts/create_contract_screen.dart';
 ///   than replaying the source design's fake "Fetching on-chain
 ///   attestations..." network-call animation.
 class WorkerProfileScreen extends ConsumerStatefulWidget {
-  const WorkerProfileScreen({
-    super.key,
-    required this.address,
-    this.onSelectWorkerForReview,
-  });
+  const WorkerProfileScreen({super.key, required this.address});
 
   final String address;
-  final void Function(String workerAddress)? onSelectWorkerForReview;
 
   @override
   ConsumerState<WorkerProfileScreen> createState() => _WorkerProfileScreenState();
@@ -157,7 +152,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
       bottomNavigationBar: profileAsync.when(
         loading: () => null,
         error: (_, _) => null,
-        data: (profile) => profile != null ? _buildLeaveReviewBar(context) : _buildDisabledReviewBar(),
+        data: (profile) => profile != null ? _buildCreateContractBar(context) : _buildDisabledContractBar(),
       ),
     );
   }
@@ -727,7 +722,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
     );
   }
 
-  Widget _buildDisabledReviewBar() {
+  Widget _buildDisabledContractBar() {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       decoration: const BoxDecoration(
@@ -742,8 +737,8 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
             height: 48,
             child: ElevatedButton.icon(
               onPressed: null,
-              icon: const Icon(Icons.rate_review_rounded, size: 20),
-              label: const Text('Leave a review'),
+              icon: const Icon(Icons.handshake_rounded, size: 20),
+              label: const Text('Create Contract'),
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 disabledBackgroundColor: AppColors.surfaceContainerHighest,
@@ -757,7 +752,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
             children: [
               const Icon(Icons.info_outline_rounded, size: 14, color: AppColors.outline),
               const SizedBox(width: 6),
-              Text('They need a record first.', style: AppTypography.bodySm.copyWith(color: AppColors.outline)),
+              Text('They need a record first. Ratings are created when a contract settles.', style: AppTypography.bodySm.copyWith(color: AppColors.outline)),
             ],
           ),
         ],
@@ -960,7 +955,7 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
     );
   }
 
-  Widget _buildLeaveReviewBar(BuildContext context) {
+  Widget _buildCreateContractBar(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.of(context).padding.bottom),
       decoration: const BoxDecoration(
@@ -988,28 +983,6 @@ class _WorkerProfileScreenState extends ConsumerState<WorkerProfileScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryContainer,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            flex: 2,
-            child: SizedBox(
-              height: 48,
-              child: OutlinedButton.icon(
-                onPressed: () {
-                  final onSelect = widget.onSelectWorkerForReview;
-                  if (onSelect != null) {
-                    Navigator.of(context).pop();
-                    onSelect(widget.address);
-                  }
-                },
-                icon: const Icon(Icons.rate_review_rounded, size: 18),
-                label: const Text('Review'),
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: AppColors.outlineVariant),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 ),
               ),

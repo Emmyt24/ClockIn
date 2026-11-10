@@ -7,7 +7,6 @@ import 'core/theme/app_theme.dart';
 import 'features/contracts/contract_detail_screen.dart';
 import 'features/contracts/contracts_list_screen.dart';
 import 'features/profile/my_profile_screen.dart';
-import 'features/reviews/submit_review_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'features/search/lookup_worker_screen.dart';
 import 'features/settings/settings_screen.dart';
@@ -65,14 +64,13 @@ class AppShell extends ConsumerStatefulWidget {
 }
 
 class _AppShellState extends ConsumerState<AppShell> {
-  int _currentIndex = 3; // Defaults to Connect tab (index 3) when disconnected
-  String? _prefilledWorkerForReview;
+  int _currentIndex = 2; // Defaults to Connect tab (index 2) when disconnected
 
   @override
   void initState() {
     super.initState();
     final wallet = ref.read(walletStateProvider);
-    _currentIndex = wallet.isConnected ? 0 : 3;
+    _currentIndex = wallet.isConnected ? 0 : 2;
     if (wallet.isConnected && wallet.address != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _initializeNotifications(wallet.address!);
@@ -202,13 +200,6 @@ class _AppShellState extends ConsumerState<AppShell> {
     );
   }
 
-  void _onSelectWorkerForReview(String workerAddress) {
-    setState(() {
-      _prefilledWorkerForReview = workerAddress;
-      _currentIndex = 2; // Switch to Submit Review tab
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final wallet = ref.watch(walletStateProvider);
@@ -217,7 +208,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     ref.listen<WalletState>(walletStateProvider, (previous, next) {
       if (previous?.isConnected == true && !next.isConnected) {
         setState(() {
-          _currentIndex = 3;
+          _currentIndex = 2;
         });
       }
     });
@@ -227,21 +218,14 @@ class _AppShellState extends ConsumerState<AppShell> {
       const ContractsListScreen(),
 
       // Tab 1: Look Up Worker
-      LookupWorkerScreen(
-        onSelectWorkerForReview: _onSelectWorkerForReview,
-      ),
+      const LookupWorkerScreen(),
 
-      // Tab 2: Submit Review
-      SubmitReviewScreen(
-        initialWorkerAddress: _prefilledWorkerForReview,
-      ),
-
-      // Tab 3: Profile / Connect
+      // Tab 2: Profile / Connect
       wallet.isConnected
           ? const MyProfileScreen()
           : const ConnectWalletScreen(),
 
-      // Tab 4: Settings & Devnet Info
+      // Tab 3: Settings & Devnet Info
       const SettingsScreen(),
     ];
 
@@ -269,11 +253,6 @@ class _AppShellState extends ConsumerState<AppShell> {
             icon: Icon(Icons.search_rounded),
             selectedIcon: Icon(Icons.search, color: AppColors.primary),
             label: 'Look Up',
-          ),
-          const NavigationDestination(
-            icon: Icon(Icons.rate_review_outlined),
-            selectedIcon: Icon(Icons.rate_review_rounded, color: AppColors.primary),
-            label: 'Review',
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),

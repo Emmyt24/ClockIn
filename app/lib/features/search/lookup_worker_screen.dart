@@ -33,9 +33,7 @@ import 'worker_profile_screen.dart';
 /// matches how Stitch scoped it as its own screen with its own
 /// back-navigable header and sticky bottom CTA.
 class LookupWorkerScreen extends ConsumerStatefulWidget {
-  final void Function(String workerAddress)? onSelectWorkerForReview;
-
-  const LookupWorkerScreen({super.key, this.onSelectWorkerForReview});
+  const LookupWorkerScreen({super.key});
 
   @override
   ConsumerState<LookupWorkerScreen> createState() => _LookupWorkerScreenState();
@@ -66,10 +64,7 @@ class _LookupWorkerScreenState extends ConsumerState<LookupWorkerScreen> {
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => WorkerProfileScreen(
-          address: address,
-          onSelectWorkerForReview: widget.onSelectWorkerForReview,
-        ),
+        builder: (_) => WorkerProfileScreen(address: address),
       ),
     );
 

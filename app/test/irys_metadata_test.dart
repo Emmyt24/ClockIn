@@ -154,22 +154,5 @@ void main() {
       expect(domainReview.hasArweaveProvenance, isTrue);
       expect(domainReview.reviewNote, testNote);
     });
-
-    test('DraftReviews table stores arweaveTxId for offline sync resume', () async {
-      await db.into(db.draftReviews).insert(
-            DraftReviewsCompanion.insert(
-              workerAddress: '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM',
-              jobId: 'draft-job-irys-1',
-              rating: 5,
-              notes: const Value('Drafted note before signing'),
-              arweaveTxId: const Value('tx_presaved_arweave_id_888'),
-            ),
-          );
-
-      final drafts = await db.select(db.draftReviews).get();
-      expect(drafts.length, 1);
-      expect(drafts.first.arweaveTxId, 'tx_presaved_arweave_id_888');
-      expect(drafts.first.notes, 'Drafted note before signing');
-    });
   });
 }

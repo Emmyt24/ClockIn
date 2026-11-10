@@ -28,18 +28,6 @@ class Reviews extends Table {
   DateTimeColumn get syncedAt => dateTime().withDefault(currentDateAndTime)();
 }
 
-/// Offline-first drafts and pending review submissions.
-class DraftReviews extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  TextColumn get workerAddress => text()();
-  TextColumn get jobId => text()();
-  IntColumn get rating => integer()();
-  TextColumn get notes => text().nullable()();
-  TextColumn get arweaveTxId => text().nullable()();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-  TextColumn get status => text().withDefault(const Constant('draft'))();
-}
-
 /// A worker address the user has successfully looked up before, for the
 /// Look Up screen's "Recent lookups" list. Deliberately a separate table
 /// from [WorkerProfiles] rather than reusing its `syncedAt` ordering: that
@@ -168,7 +156,6 @@ class UserEncryptionKeys extends Table {
 @DriftDatabase(tables: [
   WorkerProfiles,
   Reviews,
-  DraftReviews,
   RecentLookups,
   EscrowContracts,
   DraftContracts,
@@ -182,7 +169,7 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'clockin_db'));
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -223,7 +210,6 @@ class AppDatabase extends _$AppDatabase {
           if (from < 10) {
             await m.addColumn(reviews, reviews.reviewNote);
             await m.addColumn(reviews, reviews.arweaveTxId);
-            await m.addColumn(draftReviews, draftReviews.arweaveTxId);
           }
           if (!await _hasTable('deliverable_submissions')) {
             await m.createTable(deliverableSubmissions);
@@ -237,6 +223,9 @@ class AppDatabase extends _$AppDatabase {
               userEncryptionKeys,
               userEncryptionKeys.attestationSignature,
             );
+          }
+          if (from < 14) {
+            await customStatement('DROP TABLE IF EXISTS draft_reviews');
           }
         },
       );

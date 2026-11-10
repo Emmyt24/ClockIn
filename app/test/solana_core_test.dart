@@ -136,60 +136,6 @@ void main() {
 
       expect(ix.data.toList(), equals(ProgramInstructions.registerWorkerDiscriminator));
     });
-
-    test('submitReview validates ratings and prevents self-review', () async {
-      final worker = Ed25519HDPublicKey.fromBase58(
-        'GBZqhLZXAjBtfeVkVWMYWFN8DGmxskwKna3UEXGvfh8P',
-      );
-      final reviewer = Ed25519HDPublicKey.fromBase58(
-        'FKicZKbepmiwj2rTnPrHNRBPAja3G5gSvi7KFkjHdEt9',
-      );
-
-      // Invalid rating 0
-      expect(
-        () => ProgramInstructions.submitReview(
-          worker: worker,
-          reviewer: reviewer,
-          jobId: 'job-1',
-          rating: 0,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-
-      // Invalid rating 6
-      expect(
-        () => ProgramInstructions.submitReview(
-          worker: worker,
-          reviewer: reviewer,
-          jobId: 'job-1',
-          rating: 6,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-
-      // Self review
-      expect(
-        () => ProgramInstructions.submitReview(
-          worker: worker,
-          reviewer: worker,
-          jobId: 'job-1',
-          rating: 5,
-        ),
-        throwsA(isA<ArgumentError>()),
-      );
-
-      // Valid call
-      final ix = await ProgramInstructions.submitReview(
-        worker: worker,
-        reviewer: reviewer,
-        jobId: 'job-1',
-        rating: 5,
-      );
-
-      expect(ix.accounts.length, equals(4));
-      expect(ix.accounts[0].pubKey, equals(reviewer));
-      expect(ix.accounts[0].isSigner, isTrue);
-    });
   });
 
   group(r'Devnet $SKR Faucet', () {

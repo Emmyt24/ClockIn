@@ -159,12 +159,7 @@ class ReputationRepository {
 
   /// Refreshes worker reviews from Solana RPC and syncs to Drift cache,
   /// preserving existing Arweave provenance metadata.
-  Future<List<domain.Review>> refreshWorkerReviews(
-    String workerAddress, {
-    String? submittedNotes,
-    String? submittedArweaveTxId,
-    String? submittedJobId,
-  }) async {
+  Future<List<domain.Review>> refreshWorkerReviews(String workerAddress) async {
     final pubkey = Ed25519HDPublicKey.fromBase58(workerAddress);
     final onChainReviews = await reputationService.getWorkerReviews(pubkey);
 
@@ -175,9 +170,6 @@ class ReputationRepository {
     final metaMap = <String, ({String? note, String? arweaveId})>{};
     for (final row in existingRows) {
       metaMap[row.jobId] = (note: row.reviewNote, arweaveId: row.arweaveTxId);
-    }
-    if (submittedJobId != null) {
-      metaMap[submittedJobId] = (note: submittedNotes, arweaveId: submittedArweaveTxId);
     }
 
     await db.transaction(() async {
@@ -259,56 +251,6 @@ class ReputationRepository {
     await db.delete(db.recentLookups).go();
   }
 
-  // ==================== OFFLINE DRAFT REVIEWS ====================
-
-  /// Saves or updates a draft review locally in Drift.
-  Future<int> saveDraftReview({
-    int? id,
-    required String workerAddress,
-    required String jobId,
-    required int rating,
-    String? notes,
-    String? arweaveTxId,
-  }) async {
-    if (id != null) {
-      await (db.update(db.draftReviews)..where((tbl) => tbl.id.equals(id))).write(
-        DraftReviewsCompanion(
-          workerAddress: Value(workerAddress),
-          jobId: Value(jobId),
-          rating: Value(rating),
-          notes: Value(notes),
-          arweaveTxId: Value(arweaveTxId),
-        ),
-      );
-      return id;
-    } else {
-      return await db.into(db.draftReviews).insert(
-            DraftReviewsCompanion.insert(
-              workerAddress: workerAddress,
-              jobId: jobId,
-              rating: rating,
-              notes: Value(notes),
-              arweaveTxId: Value(arweaveTxId),
-            ),
-          );
-    }
-  }
-
-  /// Deletes a draft review once submitted or canceled.
-  Future<void> deleteDraftReview(int id) async {
-    await (db.delete(db.draftReviews)..where((tbl) => tbl.id.equals(id))).go();
-  }
-
-  /// Watches all offline drafts.
-  Stream<List<DraftReview>> watchDraftReviews() {
-    return (db.select(db.draftReviews)
-          ..orderBy([
-            (tbl) =>
-                OrderingTerm(expression: tbl.createdAt, mode: OrderingMode.desc)
-          ]))
-        .watch();
-  }
-
   // ==================== ON-CHAIN TRANSACTIONS ====================
 
   /// Registers the connected worker on-chain, then caches the profile locally.
@@ -323,42 +265,6 @@ class ReputationRepository {
 
     // Refresh and cache
     await refreshWorkerProfile(worker.toBase58());
-
-    return signature;
-  }
-
-  /// Submits a review on-chain, updates local cache, and removes draft if applicable.
-  Future<String> submitReview({
-    required Ed25519HDPublicKey worker,
-    required Ed25519HDPublicKey reviewer,
-    required String jobId,
-    required int rating,
-    required WalletAdapter walletAdapter,
-    int? draftId,
-    String? notes,
-    String? arweaveTxId,
-  }) async {
-    final signature = await reputationService.submitReview(
-      worker: worker,
-      reviewer: reviewer,
-      jobId: jobId,
-      rating: rating,
-      walletAdapter: walletAdapter,
-    );
-
-    // If there was an associated draft, remove it
-    if (draftId != null) {
-      await deleteDraftReview(draftId);
-    }
-
-    // Refresh cached state for worker profile and reviews, preserving Arweave metadata
-    await refreshWorkerProfile(worker.toBase58());
-    await refreshWorkerReviews(
-      worker.toBase58(),
-      submittedNotes: notes,
-      submittedArweaveTxId: arweaveTxId,
-      submittedJobId: jobId,
-    );
 
     return signature;
   }

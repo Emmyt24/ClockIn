@@ -26,7 +26,7 @@ void main() {
     expect(find.text('ClockIn'), findsWidgets);
     expect(find.text('Connect'), findsOneWidget);
     expect(find.text('Look Up'), findsOneWidget);
-    expect(find.text('Review'), findsOneWidget);
+    expect(find.text('Review'), findsNothing);
     expect(find.text('Settings'), findsOneWidget);
 
     // Cleanly unmount and drain Drift StreamQueryStore cancellation timer
@@ -34,7 +34,7 @@ void main() {
     await tester.pump(Duration.zero);
   });
 
-  testWidgets('App opens on disconnected state directly to the Connect tab (index 3)',
+  testWidgets('App opens on disconnected state directly to the Connect tab (index 2)',
       (WidgetTester tester) async {
     final testDb = AppDatabase(NativeDatabase.memory());
     addTearDown(() async {
@@ -51,9 +51,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Verify that the NavigationBar has selectedIndex == 3 (Connect tab)
+    // Verify that the NavigationBar has selectedIndex == 2 (Connect tab)
     final navBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(navBar.selectedIndex, 3);
+    expect(navBar.selectedIndex, 2);
 
     // Verify ConnectWalletScreen content is displayed
     expect(find.text('Zero key custody'), findsOneWidget);

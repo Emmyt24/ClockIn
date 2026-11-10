@@ -111,39 +111,6 @@ class ReputationService {
     }
   }
 
-  /// Builds a `submit_review` transaction, signs via MWA, and waits for
-  /// confirmation. Throws a [ReputationException] on any failure — network,
-  /// wallet, or on-chain program rejection — never a raw/untyped exception.
-  Future<String> submitReview({
-    required Ed25519HDPublicKey worker,
-    required Ed25519HDPublicKey reviewer,
-    required String jobId,
-    required int rating,
-    required WalletAdapter walletAdapter,
-  }) async {
-    try {
-      final signature = await _signAndSendWithRetry(
-        feePayer: reviewer,
-        walletAdapter: walletAdapter,
-        buildInstruction: () => ProgramInstructions.submitReview(
-          worker: worker,
-          reviewer: reviewer,
-          jobId: jobId,
-          rating: rating,
-        ),
-      );
-
-      await solanaClient.waitForSignatureStatus(
-        signature,
-        status: Commitment.confirmed,
-      );
-
-      return signature;
-    } catch (e) {
-      throw ReputationException.from(e);
-    }
-  }
-
   /// Compiles, signs (via MWA), and sends a single-instruction transaction,
   /// retrying once with a freshly-fetched blockhash if the wallet rejects it.
   ///
