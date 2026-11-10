@@ -110,6 +110,22 @@ The report says the check for known vulnerabilities in the project's packages ne
 
 **Plan:** re-run the security review after F1 to F5 are done, and confirm that the dependency scan completes this time.
 
+## Known issues outside the audit report
+
+Found during triage or already documented elsewhere. None of these were in the audit report. Recorded here so they are tracked with the findings.
+
+| # | Issue | Why it matters | Fix | When |
+|---|---|---|---|---|
+| K1 | A single developer wallet is the program's upgrade authority, not a multisig. | One compromised key can replace the program. | Move the authority to a multisig. | Before any mainnet use |
+| K2 | The release APK is signed with the debug key unless `app/android/key.properties` exists. | It cannot be published to the dApp Store or Play, and a build signed with another key cannot update it in place. | Create a release keystore and back it up. | After judging |
+| K3 | Chat messages are encrypted but not individually signed. | Chat cannot be used as dispute evidence. | Sign each message. | Planned |
+| K4 | `CLOCKIN_SKR_FAUCET_SEED` enables an in-app $SKR faucet. The README says never to ship it in a public build. | A faucet seed in a public build is exposed to anyone who unpacks the APK. | Confirm the submitted APK was built without the define. | Check soon |
+| K5 | The Release & Review sheet says "Inscribed permanently to Arweave", but uploads go through Irys's Devnet node, which does not keep data permanently. | The app claims something it does not do. | Change the wording. | After judging, with the next app build |
+| K6 | The Anchor suite is not in CI. The three juror gates added for F2 have no test. | A program regression can pass CI. The gates are untested. | Run the suite in CI. Test the gates with a pre-built `DisputeCase` account. | After the upgrade |
+| K7 | `CLAUDE.md` still mentions Drift v13, `DraftReviews`, the Submit Review screen and 176 tests. One comment in `connect_wallet_screen.dart` mentions draft reviews. | Docs contradict the code. | Update the lines. | Any time |
+| K8 | `VERIFICATION.md` has no USDC cancel or dispute transaction examples. | A verification path is missing. | Run and record them. | After the upgrade |
+| K9 | `.agents/` and `docs/F2_AUDIT.md` are untracked and have not been reviewed. | Unknown contents could be committed by accident. | Review, then commit or delete. | Any time |
+
 ## Dismissed findings
 
 Each of these was checked and is not a problem. The reason is recorded so the same items can be closed quickly if a re-run flags them again.
@@ -147,6 +163,7 @@ Each of these was checked and is not a problem. The reason is recorded so the sa
 - [ ] F3 key restricted in Google Cloud Console; documented
 - [x] F4 actions pinned to commit hashes and firebase-tools pinned to 15.34.1 (CI result pending until pushed)
 - [x] F5 licence field and LICENSE file added
+- [ ] K1 to K9 triaged (see "Known issues outside the audit report")
 - [ ] F7 security review re-run with the dependency scan completing
 
 ## Devnet census before the upgrade (10 November 2026)
