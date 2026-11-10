@@ -250,6 +250,10 @@ describe("escrow protocol", () => {
       const profileAfter = await program.account.workerProfile.fetch(workerProfilePda);
       expect(profileAfter.totalJobs).to.equal(profileBefore.totalJobs + 1);
       expect(profileAfter.ratingSum.toNumber()).to.equal(profileBefore.ratingSum.toNumber() + 5);
+      const reviews = await program.account.review.all([
+        { memcmp: { offset: 8, bytes: worker.publicKey.toBase58() } },
+      ]);
+      expect(reviews.filter((r) => r.account.jobId === contractId).length).to.equal(1);
 
       // 5. Verify EscrowContract status is Completed
       const contract = await program.account.escrowContract.fetch(escrowPda);

@@ -34,40 +34,6 @@ pub mod reputation {
         Ok(())
     }
 
-    /// Reviewer submits a review for a worker's completed job. Signed by
-    /// `reviewer`, NOT `worker` — mirrors StellarRep's sybil-resistance
-    /// anchor exactly (see docs/ARCHITECTURE.md).
-    pub fn submit_review(ctx: Context<SubmitReview>, job_id: String, rating: u8) -> Result<()> {
-        require!(job_id.len() <= MAX_JOB_ID_LEN, ReputationError::JobIdTooLong);
-        require!(
-            (1..=5).contains(&rating),
-            ReputationError::InvalidRating
-        );
-        require!(
-            ctx.accounts.worker_profile.worker != ctx.accounts.reviewer.key(),
-            ReputationError::SelfReview
-        );
-
-        let review = &mut ctx.accounts.review;
-        review.worker = ctx.accounts.worker_profile.worker;
-        review.reviewer = ctx.accounts.reviewer.key();
-        review.job_id = job_id;
-        review.rating = rating;
-        review.timestamp = Clock::get()?.unix_timestamp;
-        review.bump = ctx.bumps.review;
-
-        let profile = &mut ctx.accounts.worker_profile;
-        profile.total_jobs = profile
-            .total_jobs
-            .checked_add(1)
-            .ok_or(ReputationError::Overflow)?;
-        profile.rating_sum = profile
-            .rating_sum
-            .checked_add(rating as u64)
-            .ok_or(ReputationError::Overflow)?;
-        Ok(())
-    }
-
     // =========================================================================
     // P2P ESCROW CONTRACT PROTOCOL INSTRUCTIONS
     // =========================================================================
@@ -713,6 +679,7 @@ pub mod reputation {
         _contract_id: String,
         vote: DisputeVote,
     ) -> Result<()> {
+        require!(JURY_ENABLED, ReputationError::JuryNotEnabled);
         let case = &mut ctx.accounts.dispute_case;
         require!(case.status == DisputeCaseStatus::Voting, ReputationError::DisputeCaseNotVoting);
         require!(vote != DisputeVote::None, ReputationError::InvalidRating);
@@ -749,6 +716,7 @@ pub mod reputation {
         ctx: Context<ExecuteDisputeRuling>,
         _contract_id: String,
     ) -> Result<()> {
+        require!(JURY_ENABLED, ReputationError::JuryNotEnabled);
         let case = &mut ctx.accounts.dispute_case;
         require!(case.status == DisputeCaseStatus::QuorumReached, ReputationError::QuorumNotReached);
 
@@ -815,6 +783,7 @@ pub mod reputation {
         ctx: Context<ExecuteTokenDisputeRuling>,
         _contract_id: String,
     ) -> Result<()> {
+        require!(JURY_ENABLED, ReputationError::JuryNotEnabled);
         let case = &mut ctx.accounts.dispute_case;
         require!(case.status == DisputeCaseStatus::QuorumReached, ReputationError::QuorumNotReached);
 
@@ -1180,28 +1149,6 @@ pub struct RegisterWorker<'info> {
         bump,
     )]
     pub worker_profile: Account<'info, WorkerProfile>,
-    pub system_program: Program<'info, System>,
-}
-
-#[derive(Accounts)]
-#[instruction(job_id: String)]
-pub struct SubmitReview<'info> {
-    #[account(mut)]
-    pub reviewer: Signer<'info>,
-    #[account(
-        mut,
-        seeds = [b"worker", worker_profile.worker.as_ref()],
-        bump = worker_profile.bump,
-    )]
-    pub worker_profile: Account<'info, WorkerProfile>,
-    #[account(
-        init,
-        payer = reviewer,
-        space = Review::SPACE,
-        seeds = [b"review", worker_profile.worker.as_ref(), job_id.as_bytes()],
-        bump,
-    )]
-    pub review: Account<'info, Review>,
     pub system_program: Program<'info, System>,
 }
 

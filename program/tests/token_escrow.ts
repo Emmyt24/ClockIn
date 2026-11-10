@@ -208,6 +208,7 @@ describe("SPL token ($SKR) escrow protocol", () => {
       const [reviewPda] = findReviewPda(worker.publicKey, contractId);
 
       const rating = 5;
+      const profileBefore = await program.account.workerProfile.fetch(workerProfilePda);
       await program.methods
         .releaseAndReviewToken(contractId, rating)
         .accounts({
@@ -238,7 +239,12 @@ describe("SPL token ($SKR) escrow protocol", () => {
 
       // 4. WorkerProfile aggregates updated
       const profile = await program.account.workerProfile.fetch(workerProfilePda);
-      expect(profile.totalJobs).to.be.greaterThanOrEqual(1);
+      expect(profile.totalJobs).to.equal(profileBefore.totalJobs + 1);
+      expect(profile.ratingSum.toNumber()).to.equal(profileBefore.ratingSum.toNumber() + rating);
+      const reviews = await program.account.review.all([
+        { memcmp: { offset: 8, bytes: worker.publicKey.toBase58() } },
+      ]);
+      expect(reviews.filter((r) => r.account.jobId === contractId).length).to.equal(1);
 
       // 5. Contract marked Completed
       const contract = await program.account.escrowContract.fetch(escrowPda);
