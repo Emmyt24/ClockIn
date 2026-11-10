@@ -145,6 +145,10 @@ Each of these was checked and is not a problem. The reason is recorded so the sa
 - [x] F2 jury gating in code. The vote and ruling instructions cannot be reached by a test while no `DisputeCase` can exist; the gate is the first statement of each handler
 - [ ] Redeploy to Devnet; docs updated with the new slot and hash
 - [ ] F3 key restricted in Google Cloud Console; documented
-- [ ] F4 actions pinned to commit hashes; CI green
-- [ ] F5 licence field added
+- [x] F4 actions pinned to commit hashes and firebase-tools pinned to 15.34.1 (CI result pending until pushed)
+- [x] F5 licence field and LICENSE file added
 - [ ] F7 security review re-run with the dependency scan completing
+
+## Devnet census before the upgrade (10 November 2026)
+
+`program/scripts/census_review_collisions.ts` (read-only) fetched every `Review` and `EscrowContract` account from Devnet. It found 12 reviews and 24 escrow contracts. All 12 reviews match an escrow contract for the same worker and were written by that contract's employer. No standalone-only reviews exist and no live contract has its review address occupied, so the upgrade is not blocked.
