@@ -15,7 +15,7 @@ Each item is in the deployed program or the published app, and has tests or a De
 | Escrow in tokens | The same lifecycle for USDC (Circle's Devnet USDC) and the project's Devnet test $SKR. | Program tests; Devnet transactions |
 | Pay and review together | One instruction releases the funds and records the rating on-chain. | `release_and_review`, `release_and_review_token` |
 | Disputes between the two parties | Either party can raise a dispute. Outcomes: release to the worker, refund to the client, or a 50/50 split. A split executes only when one party proposes it and the other accepts. | `raise_dispute`, `propose_split`, `cancel_split_proposal`, `resolve_dispute`, `resolve_token_dispute` |
-| On-chain reputation | Worker profiles with job count and rating total, one review record per settled contract, and a lookup screen for any wallet. | `register_worker`, `WorkerProfile`, `Review` |
+| On-chain reputation | Worker profiles with job count and rating total, one review record per settled contract, and a lookup screen for any wallet. Standalone reviews are removed in source; the deployed program still has `submit_review` until the upgrade, so historical Devnet reviews and totals may include legacy standalone data. | `register_worker`, `WorkerProfile`, `Review` |
 | Encrypted chat | A chat on each contract, end-to-end encrypted between the two wallets, read-only once the contract settles. | `contract_chat_crypto.dart` and its tests |
 | Encrypted deliverables | The worker's submission is encrypted on the phone, with the key wrapped for the client only and a hash to detect changes. | `deliverable_encryption_service.dart`, `key_attestation_service.dart` |
 | Seeker verification badge | Reads a wallet's real $SKR Guardian stake from Solana Mobile's staking program on mainnet (read-only) and shows a badge at 250 $SKR or more. Detects Seeker hardware. | `skr_staking.dart` and its tests |
@@ -37,7 +37,7 @@ The code exists and is deployed or shipped, but it is disabled and cannot be use
 
 | Item | State | Why it is off |
 |---|---|---|
-| Juror arbitration (three-juror quorum) | The instructions `initialize_dispute_case`, `cast_juror_vote`, `execute_dispute_ruling` and `execute_token_dispute_ruling` are in the program. Opening a juror case (`initialize_dispute_case`) is refused while `JURY_ENABLED = false`; the vote and ruling instructions need an open case, so no new arbitration can start. The app's juror screens are hidden behind `CLOCKIN_ENABLE_JURY`, which is off. | Jurors are currently chosen by the parties to the dispute, which is not a fair way to select them. It stays off until the protocol selects jurors itself. This path has no test coverage beyond the check that a case cannot be opened. The vote and ruling instructions are not individually gated, so a juror case opened before the switch-off on 8 October 2026 could in principle still be acted on while its contract remains disputed; gating all four is a planned fix. |
+| Juror arbitration (three-juror quorum) | The instructions `initialize_dispute_case`, `cast_juror_vote`, `execute_dispute_ruling` and `execute_token_dispute_ruling` are in the program. All four are refused while `JURY_ENABLED = false` in the source on `dev`. The deployed program gates only `initialize_dispute_case` until the upgrade. The app's juror screens are hidden behind `CLOCKIN_ENABLE_JURY`, which is off. | Jurors are currently chosen by the parties to the dispute, which is not a fair way to select them. It stays off until the protocol selects jurors itself. Only opening a case is tested. The vote and ruling instructions need an existing `DisputeCase`, which cannot be created while the jury is off. On Devnet, a case opened before the switch-off on 8 October 2026 could still be acted on until the upgrade. |
 | Devnet test-$SKR faucet in the app | Present, but reports itself unavailable unless a build-time secret is supplied. Published builds do not include it. | A build that carries the mint authority would let anyone mint the test token. |
 
 ## Planned: not built
@@ -64,5 +64,5 @@ None of the following exists in the program or the app today. Where a document o
 
 - **No fee:** search `program/programs/reputation/src/lib.rs` for `fee` or `treasury`; there are no matches.
 - **No milestones:** the `EscrowContract` account has a single `amount` and no schedule.
-- **Jury off:** `JURY_ENABLED` is `false` at the top of the program, and `initialize_dispute_case` returns `JuryNotEnabled`; the test "opening a juror case is refused while the jury is disabled" covers it.
+- **Jury off:** `JURY_ENABLED` is `false` at the top of the program, and all four juror instructions return `JuryNotEnabled` in the source; the test "opening a juror case is refused while the jury is disabled" covers it.
 - **Devnet only:** the program ID in `VERIFICATION.md` exists on Devnet and not on mainnet.

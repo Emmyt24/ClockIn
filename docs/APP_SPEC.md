@@ -16,7 +16,7 @@ app/
 │   ├── main.dart                      # Shell, Riverpod ProviderScope, NavigationBar router
 │   ├── core/
 │   │   ├── database/
-│   │   │   ├── app_database.dart      # Drift schema: WorkerProfiles, Reviews, DraftReviews, RecentLookups, EscrowContracts
+│   │   │   ├── app_database.dart      # Drift schema: WorkerProfiles, Reviews, RecentLookups, EscrowContracts
 │   │   │   ├── contract_repository.dart    # High-level reactive repository for Escrow Contracts
 │   │   │   └── reputation_repository.dart  # High-level reactive repository for Profiles & Reviews
 │   │   ├── models/
@@ -49,8 +49,6 @@ app/
 │       │   ├── my_profile_screen.dart       # Screen 2: User reputation & contract summary
 │       │   ├── worker_profile_screen.dart   # Screen 3b: Counterparty profile detail
 │       │   └── lookup_screen.dart           # Screen 3: Base58 address search & recent lookups
-│       ├── reviews/
-│       │   └── submit_review_screen.dart    # Screen 5: Review authoring with offline drafts sheet
 │       ├── settings/
 │       │   └── settings_screen.dart         # Screen 6: Network diagnostics & security architecture
 │       └── wallet_connect/
@@ -61,10 +59,10 @@ app/
 
 ## 2. Navigation & User Flows
 
-The main application shell (`main.dart`) hosts a Material 3 `NavigationBar` with 5 primary destinations:
+The main application shell (`main.dart`) hosts a Material 3 `NavigationBar` with 4 primary destinations:
 
 ```
-[Contracts] (Home)  |  [My Profile]  |  [Look Up]  |  [Submit Review]  |  [Settings]
+[Contracts] (Home)  |  [Look Up]  |  [My Profile]  |  [Settings]
 ```
 
 ### 2.1 Contracts Flow (Screen 7, 8, 9, 10, 11)
@@ -78,10 +76,9 @@ The main application shell (`main.dart`) hosts a Material 3 `NavigationBar` with
   - Worker on `InProgress`: Raise Dispute
 - **`ReleaseAndReviewModal`**: Employer selects 1–5 star rating with tactile haptic feedback. Submits atomic settlement transaction via MWA.
 
-### 2.2 Offline Drafts Flow (Screen 5)
-- **`SubmitReviewScreen`**: If network is unavailable or user authoring is interrupted, tapping "Save as offline draft" persists the review in Drift SQLite.
-- A "Drafts (N)" pill button opens the drafts modal, allowing the user to resume editing or delete saved drafts.
-- On confirmed on-chain settlement, the associated draft is automatically removed from SQLite.
+### 2.2 Reviews
+- There is no standalone review screen. Ratings are created only when an employer settles a contract through `ReleaseAndReviewModal`.
+- The worker profile screen links to Create Contract and says that ratings are created when a contract settles.
 
 ### 2.3 Wallet Connection & Network Safety Flow (Screen 1 & 6)
 - **`ConnectWalletScreen`**: Initiates MWA session with installed wallet. Displays prominent Devnet guidance notice with one-tap link to `DevnetSetupSheet`.
@@ -94,7 +91,6 @@ The main application shell (`main.dart`) hosts a Material 3 `NavigationBar` with
 Defined in `app_database.dart`:
 - **`WorkerProfiles`**: Caches on-chain worker stats (`worker`, `totalJobs`, `ratingSum`, `syncedAt`).
 - **`Reviews`**: Caches individual review records (`worker`, `reviewer`, `jobId`, `rating`, `timestamp`).
-- **`DraftReviews`**: Offline-first drafts (`id`, `workerAddress`, `jobId`, `rating`, `notes`, `createdAt`, `status`).
 - **`RecentLookups`**: Recency pointer table for recently searched worker addresses.
 - **`EscrowContracts`**: Local mirror of on-chain escrow contracts (`contractId`, `employer`, `worker`, `amountLamports`, `status`, `deadline`, `createdAt`, `fundedAt`, `completedAt`, `rating`, `syncedAt`).
 
@@ -105,7 +101,6 @@ Defined in `app_database.dart`:
 - **`walletStateProvider`**: Notifier tracking MWA connection status, public key, account label, and errors.
 - **`myContractsProvider`**: `StreamProvider<List<EscrowContract>>` continuously streaming the user's contracts from the Drift cache with background RPC refresh.
 - **`contractDetailProvider(contractId)`**: Streams single contract state reactively.
-- **`draftReviewsProvider`**: `StreamProvider<List<DraftReview>>` streaming offline drafts.
 - **`workerProfileProvider(address)`**: Watches on-chain / cached profile for any base58 address.
 - **`networkDiagnosticsProvider`**: Periodically measures RPC latency, current epoch progress, and finalized slot.
 

@@ -102,7 +102,7 @@ erDiagram
 - **Space:** `8 + 32 (escrow_contract) + 32 (proposer) + 8 (created_at) + 1 (bump) = 81 bytes`
 
 ### 1.6 DisputeCase PDA (juror arbitration — disabled)
-- **Status:** `initialize_dispute_case` is refused while the program constant `JURY_ENABLED` is false; see ARCHITECTURE.md, "Dispute resolution".
+- **Status:** `initialize_dispute_case`, `cast_juror_vote`, `execute_dispute_ruling` and `execute_token_dispute_ruling` are refused while the program constant `JURY_ENABLED` is false; see ARCHITECTURE.md, "Dispute resolution".
 - **PDA Seeds:** `[b"dispute_case", contract_id.as_bytes()]`
 - **Purpose:** Created only when a `Disputed` contract escalates to juror arbitration. Records the three assigned jurors, their votes, and the tallied quorum outcome.
 - **Constraints:** the three jurors must be distinct, and none may be the contract's employer or worker — neither party can sit on their own case.
@@ -133,10 +133,9 @@ pub enum ContractStatus {
 - **Signer:** `worker`
 - Initializes `WorkerProfile` PDA with `total_jobs = 0` and `rating_sum = 0`.
 
-### 3.2 `submit_review(job_id: String, rating: u8)`
-- **Signer:** `reviewer`
-- Enforces `rating` between 1 and 5, and `worker != reviewer`.
-- Creates `Review` PDA and updates `WorkerProfile` aggregates.
+### 3.2 Reviews
+- There is no standalone review instruction. `submit_review` was removed.
+- A `Review` PDA is created only by `release_and_review` and `release_and_review_token`, keyed to the contract ID.
 
 ### 3.3 `create_contract(contract_id, worker, amount, terms_hash, deadline)`
 - **Signer:** `employer`
@@ -227,7 +226,7 @@ pub enum ReputationError {
 Test suite executed with Anchor integration test harness (`npx ts-mocha` against local validator):
 - **22 passing test cases**:
   - Worker self-registration and duplicate rejection
-  - Submit review, self-review block, rating validation (1–5)
+  - The retired `submit_review` discriminator is rejected
   - Lifecycle 1: Two-step create (`create_contract`) → fund (`fund_contract`)
   - Lifecycle 2: Single-step `create_and_fund` → `accept_contract` → atomic `release_and_review`
   - Lifecycle 3: Dispute flow on `InProgress` contract

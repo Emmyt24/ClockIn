@@ -53,7 +53,7 @@ Program changes (F1, F2) need a rebuild, new tests and a Devnet redeploy. Everyt
 | A. Remove `submit_review` (recommended) | Delete the instruction and its accounts. Reviews come only from `release_and_review` and `release_and_review_token`. Remove or repurpose the app's standalone review screen. | Simplest, and makes "every review is backed by a settled payment" true. Loses the standalone review feature. |
 | B. Keep it as an unverified review | Change its address prefix (for example `["standalone_review", ...]`) so it can never collide with contract reviews, and stop it changing `total_jobs` and `rating_sum`. Show these reviews as "unverified" in the app. | Keeps the feature. More code, and a second kind of review that the app and docs must explain. |
 
-**Decision needed:** A or B.
+**Decision:** Option A. `submit_review` and its accounts are removed. See [`F1_RESOLUTION_PLAN.md`](F1_RESOLUTION_PLAN.md). Code and tests are done on `dev`. The Devnet program still has the instruction until the upgrade.
 
 **Either way:**
 
@@ -128,7 +128,7 @@ Each of these was checked and is not a problem. The reason is recorded so the sa
 
 ## Order of work
 
-1. **Decide F1: option A or B.**
+1. ~~Decide F1: option A or B.~~ Done: option A.
 2. Program changes on `dev`: F1 and F2, with new tests. All existing program tests must still pass.
 3. App changes for F1: remove or rework the standalone review flow, and update its tests.
 4. Rebuild, regenerate the IDL, run the full test suites, and redeploy to Devnet through a private RPC.
@@ -139,10 +139,10 @@ Each of these was checked and is not a problem. The reason is recorded so the sa
 
 ## Checklist
 
-- [ ] F1 decision recorded (A or B)
-- [ ] F1 program fix and tests
-- [ ] F1 app changes and tests
-- [ ] F2 jury gating and tests
+- [x] F1 decision recorded (A or B)
+- [x] F1 program fix and tests
+- [x] F1 app changes and tests
+- [x] F2 jury gating in code. The vote and ruling instructions cannot be reached by a test while no `DisputeCase` can exist; the gate is the first statement of each handler
 - [ ] Redeploy to Devnet; docs updated with the new slot and hash
 - [ ] F3 key restricted in Google Cloud Console; documented
 - [ ] F4 actions pinned to commit hashes; CI green

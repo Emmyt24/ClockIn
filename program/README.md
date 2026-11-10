@@ -7,7 +7,7 @@ The Android app that uses it is in [`../app`](../app). The project overview is i
 | | |
 |---|---|
 | Program ID (Devnet) | [`FKicZKbepmiwj2rTnPrHNRBPAja3G5gSvi7KFkjHdEt9`](https://explorer.solana.com/address/FKicZKbepmiwj2rTnPrHNRBPAja3G5gSvi7KFkjHdEt9?cluster=devnet) |
-| Source | `programs/reputation/src/lib.rs` (one file, 20 instructions) |
+| Source | `programs/reputation/src/lib.rs` (one file, 19 instructions) |
 | Framework | `anchor-lang` and `anchor-spl` 1.2.0 |
 | Tests | 39, in `tests/` |
 | Deployment record | [`DEPLOYED.md`](DEPLOYED.md) |
@@ -19,7 +19,6 @@ The Android app that uses it is in [`../app`](../app). The project overview is i
 | Instruction | What it does |
 |---|---|
 | `register_worker` | Creates a worker's profile: job count and rating total. |
-| `submit_review` | Records a standalone review, not tied to an escrow contract. |
 
 **Escrow in SOL**
 
@@ -52,7 +51,7 @@ The Android app that uses it is in [`../app`](../app). The project overview is i
 
 **Juror arbitration: built, switched off**
 
-`initialize_dispute_case`, `cast_juror_vote`, `execute_dispute_ruling` and `execute_token_dispute_ruling` exist, but opening a juror case is refused while `JURY_ENABLED` is `false`. It stays off until jurors can be selected by the protocol. See [`../docs/STATUS.md`](../docs/STATUS.md).
+`initialize_dispute_case`, `cast_juror_vote`, `execute_dispute_ruling` and `execute_token_dispute_ruling` exist, but all four are refused while `JURY_ENABLED` is `false`. It stays off until jurors can be selected by the protocol. See [`../docs/STATUS.md`](../docs/STATUS.md).
 
 There is no protocol fee and no milestone schedule in the program. A contract has one amount and one release.
 
@@ -93,13 +92,13 @@ npm install
 anchor test --skip-build --validator legacy
 ```
 
-Expected last line: `39 passing`. The run starts a local validator and takes about three minutes.
+Expected last line: `33 passing`. The run starts a local validator and takes about three minutes.
 
 `anchor test` exits with status 0 even when tests fail, so read the summary line. The saved output of the last run is in [`../docs/test-evidence/anchor-test.log`](../docs/test-evidence/anchor-test.log).
 
 | File | Covers |
 |---|---|
-| `tests/reputation.ts` | Worker registration and standalone reviews |
+| `tests/reputation.ts` | Worker registration, and the retired `submit_review` discriminator being rejected |
 | `tests/escrow.ts` | The SOL lifecycle, wrong-signer and wrong-state rejections, disputes and split proposals, the jury being off |
 | `tests/token_escrow.ts` | The token lifecycle, cancellation, token disputes and splits |
 
@@ -133,8 +132,8 @@ Both send real Devnet transactions from `~/.config/solana/id.json`.
 
 - Devnet only. No mainnet deployment, no audit.
 - No reproducible "Verified Build" and no `security.txt`; the explorer shows the program as not verified. [`../docs/VERIFICATION.md`](../docs/VERIFICATION.md) gives a direct byte comparison instead.
-- The jury switch blocks opening a case; the vote and ruling instructions are not gated individually.
-- The juror path has no tests beyond the check that a case cannot be opened.
+- The jury switch gates all four juror instructions. Only opening a case is tested; the vote and ruling instructions need an existing `DisputeCase`, which cannot be created while the jury is off.
+- The Devnet program still contains `submit_review` until the upgrade is deployed.
 
 ## More
 
