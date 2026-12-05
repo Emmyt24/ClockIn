@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "start:mobile": "node mobile-server.mjs",
     "verify-release": "node verify-release.mjs",
     "test": "node --test"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0"
   }
 }

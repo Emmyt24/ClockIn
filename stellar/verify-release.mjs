@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url';
 import { decodeEnvelope, decodeEvents, isAccount, isContract, isHash, rpc, transactionHash, usdcContract } from './testnet.mjs';
 
-export async function verifyRelease({ hash, escrow, worker, amount }, request = fetch) {
+export async function verifyRelease({ hash, escrow, worker, amount, fee }, request = fetch) {
   if (!isHash(hash)) {
     throw new Error('Provide a lowercase 64-character transaction hash.');
   }
@@ -28,7 +28,8 @@ export async function verifyRelease({ hash, escrow, worker, amount }, request = 
   if (operations?.length !== 1 || invocation?.contract_address !== escrow || invocation.function_name !== 'release_funds') {
     throw new Error('Expected a direct release_funds call to the specified escrow.');
   }
-  if (invocation.args[1]?.address === worker) {
+  const feeAccount = invocation.args[1]?.address;
+  if (feeAccount === worker) {
     throw new Error('The expected recipient is the Trustless Work fee account.');
   }
 
@@ -38,13 +39,23 @@ export async function verifyRelease({ hash, escrow, worker, amount }, request = 
   }
 
   const events = decodeEvents(eventXdr);
-  const payments = events.filter((event) => {
+  const outgoing = events.filter((event) => {
     const { topics } = event.body.v0;
     return event.type_ === 'contract' && event.contract_id === usdcContract &&
-      topics[0]?.symbol === 'transfer' && topics[1]?.address === escrow && topics[2]?.address === worker;
+      topics[0]?.symbol === 'transfer' && topics[1]?.address === escrow;
   });
+  const payments = outgoing.filter((event) => event.body.v0.topics[2]?.address === worker);
   if (payments.length !== 1 || payments[0].body.v0.data.i128 !== amount) {
     throw new Error('The transaction does not contain the expected net USDC payout.');
+  }
+  if (fee !== undefined) {
+    // The single-release contract can emit a zero-value platform transfer.
+    const transfers = outgoing.filter((event) => event.body.v0.data.i128 !== '0');
+    const fees = transfers.filter((event) => event.body.v0.topics[2]?.address === feeAccount);
+    const matches = fee === '0'
+      ? transfers.length === 1
+      : transfers.length === 2 && fees.length === 1 && fees[0].body.v0.data.i128 === fee;
+    if (!matches) throw new Error('The transaction does not contain the expected USDC protocol fee.');
   }
 
   return { status: 'verified', network: 'testnet', hash, escrow, worker, asset: 'USDC', amountBaseUnits: amount, ledger: result.ledger };
