@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:stellar_flutter_sdk/stellar_flutter_sdk.dart' show StrKey;
 
+import 'stellar_job.dart';
+
 final stellarUsdcReadinessProvider = Provider<StellarUsdcReadinessService>((
   ref,
 ) {
@@ -75,8 +77,7 @@ class StellarUsdcReadinessService {
   });
 
   // The same Circle Testnet issuer used by stellar/testnet.mjs.
-  static const usdcIssuer =
-      'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5';
+  static const usdcIssuer = stellarUsdcIssuer;
   static const _horizonHost = 'horizon-testnet.stellar.org';
   static final _amountPattern = RegExp(r'^\d{1,19}(?:\.\d{1,7})?$');
   static final _maximumUnits = (BigInt.one << 63) - BigInt.one;

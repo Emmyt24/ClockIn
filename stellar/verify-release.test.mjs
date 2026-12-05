@@ -83,6 +83,14 @@ test('the protocol fee transfer does not verify as a payout', async () => {
   );
 });
 
+test('checks the protocol fee separately from the worker transfer when expected', async () => {
+  const feeEvent = transfer('30000', asset, feeAccount);
+  const zeroPlatformFee = transfer('0', asset, escrow);
+  const request = rpc(release, 'SUCCESS', [feeEvent, zeroPlatformFee, matchingEvent]);
+  assert.equal((await verifyRelease({ ...payout, fee: '30000' }, request)).status, 'verified');
+  await assert.rejects(verifyRelease({ ...payout, fee: '30001' }, request), /protocol fee/);
+});
+
 test('returns distinct statuses for missing and failed transactions', async () => {
   assert.equal((await verifyRelease(payout, rpc(release, 'NOT_FOUND'))).status, 'unconfirmed');
   assert.equal((await verifyRelease(payout, rpc(release, 'FAILED', [matchingEvent]))).status, 'failed');

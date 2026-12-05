@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reown_core/reown_core.dart' as core;
@@ -26,6 +28,7 @@ class StellarWallet extends ChangeNotifier {
 
   static const _varial = 'freighterwallet://wc';
   static const _walletTimeout = Duration(minutes: 1);
+  static const _signMessageMethod = 'stellar_signMessage';
 
   sign.ReownSignClient? _client;
   String? _topic;
@@ -79,7 +82,7 @@ class StellarWallet extends ChangeNotifier {
       optionalNamespaces: const {
         'stellar': sign.RequiredNamespace(
           chains: [stellarTestnetChain],
-          methods: [stellarSignXdrMethod],
+          methods: [stellarSignXdrMethod, _signMessageMethod],
           events: ['accountsChanged'],
         ),
       },
@@ -112,10 +115,42 @@ class StellarWallet extends ChangeNotifier {
     }
   });
 
-  Future<String> signTransaction(
-    String xdr, {
-    required String address,
-  }) => _run(() async {
+  Future<String> signTransaction(String xdr, {required String address}) =>
+      _run(() async {
+        final request = StellarSigningRequest(xdr, address);
+        final result = await _request(address, stellarSignXdrMethod, {
+          'xdr': request.xdr,
+        });
+        return request.verifyResponse(result);
+      });
+
+  Future<String> signMessage(String message, {required String address}) =>
+      _run(() async {
+        final result = await _request(address, _signMessageMethod, {
+          'message': message,
+        });
+        if (result case {'signature': final String signature}) {
+          final bytes = base64Decode(signature);
+          final hash = sha256
+              .convert(utf8.encode('Stellar Signed Message:\n$message'))
+              .bytes;
+          if (bytes.length == 64 &&
+              KeyPair.fromAccountId(
+                address,
+              ).verify(Uint8List.fromList(hash), bytes)) {
+            return signature;
+          }
+        }
+        throw const StellarWalletException(
+          'The message signature does not match the connected wallet.',
+        );
+      });
+
+  Future<Object?> _request(
+    String address,
+    String method,
+    Map<String, String> params,
+  ) async {
     final client = _client;
     final topic = _topic;
     if (client == null || topic == null || _address != address) {
@@ -123,14 +158,10 @@ class StellarWallet extends ChangeNotifier {
         'Connect the Stellar Testnet wallet for this transaction.',
       );
     }
-    final request = StellarSigningRequest(xdr, address);
     final response = client.request(
       topic: topic,
       chainId: stellarTestnetChain,
-      request: sign.SessionRequestParams(
-        method: stellarSignXdrMethod,
-        params: {'xdr': request.xdr},
-      ),
+      request: sign.SessionRequestParams(method: method, params: params),
     );
     final result = await _handoff(response);
     if (_topic != topic || _address != address) {
@@ -138,8 +169,8 @@ class StellarWallet extends ChangeNotifier {
         'The Stellar wallet disconnected or changed. Reconnect and try again.',
       );
     }
-    return request.verifyResponse(result);
-  });
+    return result;
+  }
 
   Future<void> disconnect() => _run(() async {
     final client = _client;

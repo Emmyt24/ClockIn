@@ -5320,6 +5320,1110 @@ class UserEncryptionKeysCompanion
   }
 }
 
+class $StellarJobsTable extends StellarJobs
+    with TableInfo<$StellarJobsTable, StellarJobRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StellarJobsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _networkMeta = const VerificationMeta(
+    'network',
+  );
+  @override
+  late final GeneratedColumn<String> network = GeneratedColumn<String>(
+    'network',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(stellarTestnet),
+  );
+  static const VerificationMeta _assetMeta = const VerificationMeta('asset');
+  @override
+  late final GeneratedColumn<String> asset = GeneratedColumn<String>(
+    'asset',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(stellarUsdc),
+  );
+  static const VerificationMeta _issuerMeta = const VerificationMeta('issuer');
+  @override
+  late final GeneratedColumn<String> issuer = GeneratedColumn<String>(
+    'issuer',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(stellarUsdcIssuer),
+  );
+  static const VerificationMeta _clientMeta = const VerificationMeta('client');
+  @override
+  late final GeneratedColumn<String> client = GeneratedColumn<String>(
+    'client',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _workerMeta = const VerificationMeta('worker');
+  @override
+  late final GeneratedColumn<String> worker = GeneratedColumn<String>(
+    'worker',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountUnitsMeta = const VerificationMeta(
+    'amountUnits',
+  );
+  @override
+  late final GeneratedColumn<BigInt> amountUnits = GeneratedColumn<BigInt>(
+    'amount_units',
+    aliasedName,
+    false,
+    type: DriftSqlType.bigInt,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _escrowAddressMeta = const VerificationMeta(
+    'escrowAddress',
+  );
+  @override
+  late final GeneratedColumn<String> escrowAddress = GeneratedColumn<String>(
+    'escrow_address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<StellarJobStage, String> stage =
+      GeneratedColumn<String>(
+        'stage',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<StellarJobStage>($StellarJobsTable.$converterstage);
+  static const VerificationMeta _createHashMeta = const VerificationMeta(
+    'createHash',
+  );
+  @override
+  late final GeneratedColumn<String> createHash = GeneratedColumn<String>(
+    'create_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fundHashMeta = const VerificationMeta(
+    'fundHash',
+  );
+  @override
+  late final GeneratedColumn<String> fundHash = GeneratedColumn<String>(
+    'fund_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deliverHashMeta = const VerificationMeta(
+    'deliverHash',
+  );
+  @override
+  late final GeneratedColumn<String> deliverHash = GeneratedColumn<String>(
+    'deliver_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _approveHashMeta = const VerificationMeta(
+    'approveHash',
+  );
+  @override
+  late final GeneratedColumn<String> approveHash = GeneratedColumn<String>(
+    'approve_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _releaseHashMeta = const VerificationMeta(
+    'releaseHash',
+  );
+  @override
+  late final GeneratedColumn<String> releaseHash = GeneratedColumn<String>(
+    'release_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payoutUnitsMeta = const VerificationMeta(
+    'payoutUnits',
+  );
+  @override
+  late final GeneratedColumn<BigInt> payoutUnits = GeneratedColumn<BigInt>(
+    'payout_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.bigInt,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingHashMeta = const VerificationMeta(
+    'pendingHash',
+  );
+  @override
+  late final GeneratedColumn<String> pendingHash = GeneratedColumn<String>(
+    'pending_hash',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<StellarJobAction?, String>
+  pendingAction =
+      GeneratedColumn<String>(
+        'pending_action',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<StellarJobAction?>(
+        $StellarJobsTable.$converterpendingActionn,
+      );
+  static const VerificationMeta _pendingSignedXdrMeta = const VerificationMeta(
+    'pendingSignedXdr',
+  );
+  @override
+  late final GeneratedColumn<String> pendingSignedXdr = GeneratedColumn<String>(
+    'pending_signed_xdr',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    network,
+    asset,
+    issuer,
+    client,
+    worker,
+    amountUnits,
+    escrowAddress,
+    stage,
+    createHash,
+    fundHash,
+    deliverHash,
+    approveHash,
+    releaseHash,
+    payoutUnits,
+    pendingHash,
+    pendingAction,
+    pendingSignedXdr,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stellar_jobs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StellarJobRecord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('network')) {
+      context.handle(
+        _networkMeta,
+        network.isAcceptableOrUnknown(data['network']!, _networkMeta),
+      );
+    }
+    if (data.containsKey('asset')) {
+      context.handle(
+        _assetMeta,
+        asset.isAcceptableOrUnknown(data['asset']!, _assetMeta),
+      );
+    }
+    if (data.containsKey('issuer')) {
+      context.handle(
+        _issuerMeta,
+        issuer.isAcceptableOrUnknown(data['issuer']!, _issuerMeta),
+      );
+    }
+    if (data.containsKey('client')) {
+      context.handle(
+        _clientMeta,
+        client.isAcceptableOrUnknown(data['client']!, _clientMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_clientMeta);
+    }
+    if (data.containsKey('worker')) {
+      context.handle(
+        _workerMeta,
+        worker.isAcceptableOrUnknown(data['worker']!, _workerMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_workerMeta);
+    }
+    if (data.containsKey('amount_units')) {
+      context.handle(
+        _amountUnitsMeta,
+        amountUnits.isAcceptableOrUnknown(
+          data['amount_units']!,
+          _amountUnitsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountUnitsMeta);
+    }
+    if (data.containsKey('escrow_address')) {
+      context.handle(
+        _escrowAddressMeta,
+        escrowAddress.isAcceptableOrUnknown(
+          data['escrow_address']!,
+          _escrowAddressMeta,
+        ),
+      );
+    }
+    if (data.containsKey('create_hash')) {
+      context.handle(
+        _createHashMeta,
+        createHash.isAcceptableOrUnknown(data['create_hash']!, _createHashMeta),
+      );
+    }
+    if (data.containsKey('fund_hash')) {
+      context.handle(
+        _fundHashMeta,
+        fundHash.isAcceptableOrUnknown(data['fund_hash']!, _fundHashMeta),
+      );
+    }
+    if (data.containsKey('deliver_hash')) {
+      context.handle(
+        _deliverHashMeta,
+        deliverHash.isAcceptableOrUnknown(
+          data['deliver_hash']!,
+          _deliverHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('approve_hash')) {
+      context.handle(
+        _approveHashMeta,
+        approveHash.isAcceptableOrUnknown(
+          data['approve_hash']!,
+          _approveHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('release_hash')) {
+      context.handle(
+        _releaseHashMeta,
+        releaseHash.isAcceptableOrUnknown(
+          data['release_hash']!,
+          _releaseHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payout_units')) {
+      context.handle(
+        _payoutUnitsMeta,
+        payoutUnits.isAcceptableOrUnknown(
+          data['payout_units']!,
+          _payoutUnitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_hash')) {
+      context.handle(
+        _pendingHashMeta,
+        pendingHash.isAcceptableOrUnknown(
+          data['pending_hash']!,
+          _pendingHashMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_signed_xdr')) {
+      context.handle(
+        _pendingSignedXdrMeta,
+        pendingSignedXdr.isAcceptableOrUnknown(
+          data['pending_signed_xdr']!,
+          _pendingSignedXdrMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StellarJobRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StellarJobRecord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      network: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}network'],
+      )!,
+      asset: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}asset'],
+      )!,
+      issuer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issuer'],
+      )!,
+      client: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}client'],
+      )!,
+      worker: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}worker'],
+      )!,
+      amountUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.bigInt,
+        data['${effectivePrefix}amount_units'],
+      )!,
+      escrowAddress: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}escrow_address'],
+      ),
+      stage: $StellarJobsTable.$converterstage.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}stage'],
+        )!,
+      ),
+      createHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}create_hash'],
+      ),
+      fundHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fund_hash'],
+      ),
+      deliverHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deliver_hash'],
+      ),
+      approveHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}approve_hash'],
+      ),
+      releaseHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}release_hash'],
+      ),
+      payoutUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.bigInt,
+        data['${effectivePrefix}payout_units'],
+      ),
+      pendingHash: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_hash'],
+      ),
+      pendingAction: $StellarJobsTable.$converterpendingActionn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}pending_action'],
+        ),
+      ),
+      pendingSignedXdr: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_signed_xdr'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $StellarJobsTable createAlias(String alias) {
+    return $StellarJobsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<StellarJobStage, String, String> $converterstage =
+      const EnumNameConverter<StellarJobStage>(StellarJobStage.values);
+  static JsonTypeConverter2<StellarJobAction, String, String>
+  $converterpendingAction = const EnumNameConverter<StellarJobAction>(
+    StellarJobAction.values,
+  );
+  static JsonTypeConverter2<StellarJobAction?, String?, String?>
+  $converterpendingActionn = JsonTypeConverter2.asNullable(
+    $converterpendingAction,
+  );
+}
+
+class StellarJobRecord extends DataClass
+    implements Insertable<StellarJobRecord> {
+  final String id;
+  final String network;
+  final String asset;
+  final String issuer;
+  final String client;
+  final String worker;
+  final BigInt amountUnits;
+  final String? escrowAddress;
+  final StellarJobStage stage;
+  final String? createHash;
+  final String? fundHash;
+  final String? deliverHash;
+  final String? approveHash;
+  final String? releaseHash;
+  final BigInt? payoutUnits;
+  final String? pendingHash;
+  final StellarJobAction? pendingAction;
+  final String? pendingSignedXdr;
+  final DateTime updatedAt;
+  const StellarJobRecord({
+    required this.id,
+    required this.network,
+    required this.asset,
+    required this.issuer,
+    required this.client,
+    required this.worker,
+    required this.amountUnits,
+    this.escrowAddress,
+    required this.stage,
+    this.createHash,
+    this.fundHash,
+    this.deliverHash,
+    this.approveHash,
+    this.releaseHash,
+    this.payoutUnits,
+    this.pendingHash,
+    this.pendingAction,
+    this.pendingSignedXdr,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['network'] = Variable<String>(network);
+    map['asset'] = Variable<String>(asset);
+    map['issuer'] = Variable<String>(issuer);
+    map['client'] = Variable<String>(client);
+    map['worker'] = Variable<String>(worker);
+    map['amount_units'] = Variable<BigInt>(amountUnits);
+    if (!nullToAbsent || escrowAddress != null) {
+      map['escrow_address'] = Variable<String>(escrowAddress);
+    }
+    {
+      map['stage'] = Variable<String>(
+        $StellarJobsTable.$converterstage.toSql(stage),
+      );
+    }
+    if (!nullToAbsent || createHash != null) {
+      map['create_hash'] = Variable<String>(createHash);
+    }
+    if (!nullToAbsent || fundHash != null) {
+      map['fund_hash'] = Variable<String>(fundHash);
+    }
+    if (!nullToAbsent || deliverHash != null) {
+      map['deliver_hash'] = Variable<String>(deliverHash);
+    }
+    if (!nullToAbsent || approveHash != null) {
+      map['approve_hash'] = Variable<String>(approveHash);
+    }
+    if (!nullToAbsent || releaseHash != null) {
+      map['release_hash'] = Variable<String>(releaseHash);
+    }
+    if (!nullToAbsent || payoutUnits != null) {
+      map['payout_units'] = Variable<BigInt>(payoutUnits);
+    }
+    if (!nullToAbsent || pendingHash != null) {
+      map['pending_hash'] = Variable<String>(pendingHash);
+    }
+    if (!nullToAbsent || pendingAction != null) {
+      map['pending_action'] = Variable<String>(
+        $StellarJobsTable.$converterpendingActionn.toSql(pendingAction),
+      );
+    }
+    if (!nullToAbsent || pendingSignedXdr != null) {
+      map['pending_signed_xdr'] = Variable<String>(pendingSignedXdr);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  StellarJobsCompanion toCompanion(bool nullToAbsent) {
+    return StellarJobsCompanion(
+      id: Value(id),
+      network: Value(network),
+      asset: Value(asset),
+      issuer: Value(issuer),
+      client: Value(client),
+      worker: Value(worker),
+      amountUnits: Value(amountUnits),
+      escrowAddress: escrowAddress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(escrowAddress),
+      stage: Value(stage),
+      createHash: createHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(createHash),
+      fundHash: fundHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fundHash),
+      deliverHash: deliverHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deliverHash),
+      approveHash: approveHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(approveHash),
+      releaseHash: releaseHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(releaseHash),
+      payoutUnits: payoutUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(payoutUnits),
+      pendingHash: pendingHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingHash),
+      pendingAction: pendingAction == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingAction),
+      pendingSignedXdr: pendingSignedXdr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingSignedXdr),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory StellarJobRecord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StellarJobRecord(
+      id: serializer.fromJson<String>(json['id']),
+      network: serializer.fromJson<String>(json['network']),
+      asset: serializer.fromJson<String>(json['asset']),
+      issuer: serializer.fromJson<String>(json['issuer']),
+      client: serializer.fromJson<String>(json['client']),
+      worker: serializer.fromJson<String>(json['worker']),
+      amountUnits: serializer.fromJson<BigInt>(json['amountUnits']),
+      escrowAddress: serializer.fromJson<String?>(json['escrowAddress']),
+      stage: $StellarJobsTable.$converterstage.fromJson(
+        serializer.fromJson<String>(json['stage']),
+      ),
+      createHash: serializer.fromJson<String?>(json['createHash']),
+      fundHash: serializer.fromJson<String?>(json['fundHash']),
+      deliverHash: serializer.fromJson<String?>(json['deliverHash']),
+      approveHash: serializer.fromJson<String?>(json['approveHash']),
+      releaseHash: serializer.fromJson<String?>(json['releaseHash']),
+      payoutUnits: serializer.fromJson<BigInt?>(json['payoutUnits']),
+      pendingHash: serializer.fromJson<String?>(json['pendingHash']),
+      pendingAction: $StellarJobsTable.$converterpendingActionn.fromJson(
+        serializer.fromJson<String?>(json['pendingAction']),
+      ),
+      pendingSignedXdr: serializer.fromJson<String?>(json['pendingSignedXdr']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'network': serializer.toJson<String>(network),
+      'asset': serializer.toJson<String>(asset),
+      'issuer': serializer.toJson<String>(issuer),
+      'client': serializer.toJson<String>(client),
+      'worker': serializer.toJson<String>(worker),
+      'amountUnits': serializer.toJson<BigInt>(amountUnits),
+      'escrowAddress': serializer.toJson<String?>(escrowAddress),
+      'stage': serializer.toJson<String>(
+        $StellarJobsTable.$converterstage.toJson(stage),
+      ),
+      'createHash': serializer.toJson<String?>(createHash),
+      'fundHash': serializer.toJson<String?>(fundHash),
+      'deliverHash': serializer.toJson<String?>(deliverHash),
+      'approveHash': serializer.toJson<String?>(approveHash),
+      'releaseHash': serializer.toJson<String?>(releaseHash),
+      'payoutUnits': serializer.toJson<BigInt?>(payoutUnits),
+      'pendingHash': serializer.toJson<String?>(pendingHash),
+      'pendingAction': serializer.toJson<String?>(
+        $StellarJobsTable.$converterpendingActionn.toJson(pendingAction),
+      ),
+      'pendingSignedXdr': serializer.toJson<String?>(pendingSignedXdr),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  StellarJobRecord copyWith({
+    String? id,
+    String? network,
+    String? asset,
+    String? issuer,
+    String? client,
+    String? worker,
+    BigInt? amountUnits,
+    Value<String?> escrowAddress = const Value.absent(),
+    StellarJobStage? stage,
+    Value<String?> createHash = const Value.absent(),
+    Value<String?> fundHash = const Value.absent(),
+    Value<String?> deliverHash = const Value.absent(),
+    Value<String?> approveHash = const Value.absent(),
+    Value<String?> releaseHash = const Value.absent(),
+    Value<BigInt?> payoutUnits = const Value.absent(),
+    Value<String?> pendingHash = const Value.absent(),
+    Value<StellarJobAction?> pendingAction = const Value.absent(),
+    Value<String?> pendingSignedXdr = const Value.absent(),
+    DateTime? updatedAt,
+  }) => StellarJobRecord(
+    id: id ?? this.id,
+    network: network ?? this.network,
+    asset: asset ?? this.asset,
+    issuer: issuer ?? this.issuer,
+    client: client ?? this.client,
+    worker: worker ?? this.worker,
+    amountUnits: amountUnits ?? this.amountUnits,
+    escrowAddress: escrowAddress.present
+        ? escrowAddress.value
+        : this.escrowAddress,
+    stage: stage ?? this.stage,
+    createHash: createHash.present ? createHash.value : this.createHash,
+    fundHash: fundHash.present ? fundHash.value : this.fundHash,
+    deliverHash: deliverHash.present ? deliverHash.value : this.deliverHash,
+    approveHash: approveHash.present ? approveHash.value : this.approveHash,
+    releaseHash: releaseHash.present ? releaseHash.value : this.releaseHash,
+    payoutUnits: payoutUnits.present ? payoutUnits.value : this.payoutUnits,
+    pendingHash: pendingHash.present ? pendingHash.value : this.pendingHash,
+    pendingAction: pendingAction.present
+        ? pendingAction.value
+        : this.pendingAction,
+    pendingSignedXdr: pendingSignedXdr.present
+        ? pendingSignedXdr.value
+        : this.pendingSignedXdr,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  StellarJobRecord copyWithCompanion(StellarJobsCompanion data) {
+    return StellarJobRecord(
+      id: data.id.present ? data.id.value : this.id,
+      network: data.network.present ? data.network.value : this.network,
+      asset: data.asset.present ? data.asset.value : this.asset,
+      issuer: data.issuer.present ? data.issuer.value : this.issuer,
+      client: data.client.present ? data.client.value : this.client,
+      worker: data.worker.present ? data.worker.value : this.worker,
+      amountUnits: data.amountUnits.present
+          ? data.amountUnits.value
+          : this.amountUnits,
+      escrowAddress: data.escrowAddress.present
+          ? data.escrowAddress.value
+          : this.escrowAddress,
+      stage: data.stage.present ? data.stage.value : this.stage,
+      createHash: data.createHash.present
+          ? data.createHash.value
+          : this.createHash,
+      fundHash: data.fundHash.present ? data.fundHash.value : this.fundHash,
+      deliverHash: data.deliverHash.present
+          ? data.deliverHash.value
+          : this.deliverHash,
+      approveHash: data.approveHash.present
+          ? data.approveHash.value
+          : this.approveHash,
+      releaseHash: data.releaseHash.present
+          ? data.releaseHash.value
+          : this.releaseHash,
+      payoutUnits: data.payoutUnits.present
+          ? data.payoutUnits.value
+          : this.payoutUnits,
+      pendingHash: data.pendingHash.present
+          ? data.pendingHash.value
+          : this.pendingHash,
+      pendingAction: data.pendingAction.present
+          ? data.pendingAction.value
+          : this.pendingAction,
+      pendingSignedXdr: data.pendingSignedXdr.present
+          ? data.pendingSignedXdr.value
+          : this.pendingSignedXdr,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StellarJobRecord(')
+          ..write('id: $id, ')
+          ..write('network: $network, ')
+          ..write('asset: $asset, ')
+          ..write('issuer: $issuer, ')
+          ..write('client: $client, ')
+          ..write('worker: $worker, ')
+          ..write('amountUnits: $amountUnits, ')
+          ..write('escrowAddress: $escrowAddress, ')
+          ..write('stage: $stage, ')
+          ..write('createHash: $createHash, ')
+          ..write('fundHash: $fundHash, ')
+          ..write('deliverHash: $deliverHash, ')
+          ..write('approveHash: $approveHash, ')
+          ..write('releaseHash: $releaseHash, ')
+          ..write('payoutUnits: $payoutUnits, ')
+          ..write('pendingHash: $pendingHash, ')
+          ..write('pendingAction: $pendingAction, ')
+          ..write('pendingSignedXdr: $pendingSignedXdr, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    network,
+    asset,
+    issuer,
+    client,
+    worker,
+    amountUnits,
+    escrowAddress,
+    stage,
+    createHash,
+    fundHash,
+    deliverHash,
+    approveHash,
+    releaseHash,
+    payoutUnits,
+    pendingHash,
+    pendingAction,
+    pendingSignedXdr,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StellarJobRecord &&
+          other.id == this.id &&
+          other.network == this.network &&
+          other.asset == this.asset &&
+          other.issuer == this.issuer &&
+          other.client == this.client &&
+          other.worker == this.worker &&
+          other.amountUnits == this.amountUnits &&
+          other.escrowAddress == this.escrowAddress &&
+          other.stage == this.stage &&
+          other.createHash == this.createHash &&
+          other.fundHash == this.fundHash &&
+          other.deliverHash == this.deliverHash &&
+          other.approveHash == this.approveHash &&
+          other.releaseHash == this.releaseHash &&
+          other.payoutUnits == this.payoutUnits &&
+          other.pendingHash == this.pendingHash &&
+          other.pendingAction == this.pendingAction &&
+          other.pendingSignedXdr == this.pendingSignedXdr &&
+          other.updatedAt == this.updatedAt);
+}
+
+class StellarJobsCompanion extends UpdateCompanion<StellarJobRecord> {
+  final Value<String> id;
+  final Value<String> network;
+  final Value<String> asset;
+  final Value<String> issuer;
+  final Value<String> client;
+  final Value<String> worker;
+  final Value<BigInt> amountUnits;
+  final Value<String?> escrowAddress;
+  final Value<StellarJobStage> stage;
+  final Value<String?> createHash;
+  final Value<String?> fundHash;
+  final Value<String?> deliverHash;
+  final Value<String?> approveHash;
+  final Value<String?> releaseHash;
+  final Value<BigInt?> payoutUnits;
+  final Value<String?> pendingHash;
+  final Value<StellarJobAction?> pendingAction;
+  final Value<String?> pendingSignedXdr;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const StellarJobsCompanion({
+    this.id = const Value.absent(),
+    this.network = const Value.absent(),
+    this.asset = const Value.absent(),
+    this.issuer = const Value.absent(),
+    this.client = const Value.absent(),
+    this.worker = const Value.absent(),
+    this.amountUnits = const Value.absent(),
+    this.escrowAddress = const Value.absent(),
+    this.stage = const Value.absent(),
+    this.createHash = const Value.absent(),
+    this.fundHash = const Value.absent(),
+    this.deliverHash = const Value.absent(),
+    this.approveHash = const Value.absent(),
+    this.releaseHash = const Value.absent(),
+    this.payoutUnits = const Value.absent(),
+    this.pendingHash = const Value.absent(),
+    this.pendingAction = const Value.absent(),
+    this.pendingSignedXdr = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StellarJobsCompanion.insert({
+    required String id,
+    this.network = const Value.absent(),
+    this.asset = const Value.absent(),
+    this.issuer = const Value.absent(),
+    required String client,
+    required String worker,
+    required BigInt amountUnits,
+    this.escrowAddress = const Value.absent(),
+    required StellarJobStage stage,
+    this.createHash = const Value.absent(),
+    this.fundHash = const Value.absent(),
+    this.deliverHash = const Value.absent(),
+    this.approveHash = const Value.absent(),
+    this.releaseHash = const Value.absent(),
+    this.payoutUnits = const Value.absent(),
+    this.pendingHash = const Value.absent(),
+    this.pendingAction = const Value.absent(),
+    this.pendingSignedXdr = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       client = Value(client),
+       worker = Value(worker),
+       amountUnits = Value(amountUnits),
+       stage = Value(stage);
+  static Insertable<StellarJobRecord> custom({
+    Expression<String>? id,
+    Expression<String>? network,
+    Expression<String>? asset,
+    Expression<String>? issuer,
+    Expression<String>? client,
+    Expression<String>? worker,
+    Expression<BigInt>? amountUnits,
+    Expression<String>? escrowAddress,
+    Expression<String>? stage,
+    Expression<String>? createHash,
+    Expression<String>? fundHash,
+    Expression<String>? deliverHash,
+    Expression<String>? approveHash,
+    Expression<String>? releaseHash,
+    Expression<BigInt>? payoutUnits,
+    Expression<String>? pendingHash,
+    Expression<String>? pendingAction,
+    Expression<String>? pendingSignedXdr,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (network != null) 'network': network,
+      if (asset != null) 'asset': asset,
+      if (issuer != null) 'issuer': issuer,
+      if (client != null) 'client': client,
+      if (worker != null) 'worker': worker,
+      if (amountUnits != null) 'amount_units': amountUnits,
+      if (escrowAddress != null) 'escrow_address': escrowAddress,
+      if (stage != null) 'stage': stage,
+      if (createHash != null) 'create_hash': createHash,
+      if (fundHash != null) 'fund_hash': fundHash,
+      if (deliverHash != null) 'deliver_hash': deliverHash,
+      if (approveHash != null) 'approve_hash': approveHash,
+      if (releaseHash != null) 'release_hash': releaseHash,
+      if (payoutUnits != null) 'payout_units': payoutUnits,
+      if (pendingHash != null) 'pending_hash': pendingHash,
+      if (pendingAction != null) 'pending_action': pendingAction,
+      if (pendingSignedXdr != null) 'pending_signed_xdr': pendingSignedXdr,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StellarJobsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? network,
+    Value<String>? asset,
+    Value<String>? issuer,
+    Value<String>? client,
+    Value<String>? worker,
+    Value<BigInt>? amountUnits,
+    Value<String?>? escrowAddress,
+    Value<StellarJobStage>? stage,
+    Value<String?>? createHash,
+    Value<String?>? fundHash,
+    Value<String?>? deliverHash,
+    Value<String?>? approveHash,
+    Value<String?>? releaseHash,
+    Value<BigInt?>? payoutUnits,
+    Value<String?>? pendingHash,
+    Value<StellarJobAction?>? pendingAction,
+    Value<String?>? pendingSignedXdr,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return StellarJobsCompanion(
+      id: id ?? this.id,
+      network: network ?? this.network,
+      asset: asset ?? this.asset,
+      issuer: issuer ?? this.issuer,
+      client: client ?? this.client,
+      worker: worker ?? this.worker,
+      amountUnits: amountUnits ?? this.amountUnits,
+      escrowAddress: escrowAddress ?? this.escrowAddress,
+      stage: stage ?? this.stage,
+      createHash: createHash ?? this.createHash,
+      fundHash: fundHash ?? this.fundHash,
+      deliverHash: deliverHash ?? this.deliverHash,
+      approveHash: approveHash ?? this.approveHash,
+      releaseHash: releaseHash ?? this.releaseHash,
+      payoutUnits: payoutUnits ?? this.payoutUnits,
+      pendingHash: pendingHash ?? this.pendingHash,
+      pendingAction: pendingAction ?? this.pendingAction,
+      pendingSignedXdr: pendingSignedXdr ?? this.pendingSignedXdr,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (network.present) {
+      map['network'] = Variable<String>(network.value);
+    }
+    if (asset.present) {
+      map['asset'] = Variable<String>(asset.value);
+    }
+    if (issuer.present) {
+      map['issuer'] = Variable<String>(issuer.value);
+    }
+    if (client.present) {
+      map['client'] = Variable<String>(client.value);
+    }
+    if (worker.present) {
+      map['worker'] = Variable<String>(worker.value);
+    }
+    if (amountUnits.present) {
+      map['amount_units'] = Variable<BigInt>(amountUnits.value);
+    }
+    if (escrowAddress.present) {
+      map['escrow_address'] = Variable<String>(escrowAddress.value);
+    }
+    if (stage.present) {
+      map['stage'] = Variable<String>(
+        $StellarJobsTable.$converterstage.toSql(stage.value),
+      );
+    }
+    if (createHash.present) {
+      map['create_hash'] = Variable<String>(createHash.value);
+    }
+    if (fundHash.present) {
+      map['fund_hash'] = Variable<String>(fundHash.value);
+    }
+    if (deliverHash.present) {
+      map['deliver_hash'] = Variable<String>(deliverHash.value);
+    }
+    if (approveHash.present) {
+      map['approve_hash'] = Variable<String>(approveHash.value);
+    }
+    if (releaseHash.present) {
+      map['release_hash'] = Variable<String>(releaseHash.value);
+    }
+    if (payoutUnits.present) {
+      map['payout_units'] = Variable<BigInt>(payoutUnits.value);
+    }
+    if (pendingHash.present) {
+      map['pending_hash'] = Variable<String>(pendingHash.value);
+    }
+    if (pendingAction.present) {
+      map['pending_action'] = Variable<String>(
+        $StellarJobsTable.$converterpendingActionn.toSql(pendingAction.value),
+      );
+    }
+    if (pendingSignedXdr.present) {
+      map['pending_signed_xdr'] = Variable<String>(pendingSignedXdr.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StellarJobsCompanion(')
+          ..write('id: $id, ')
+          ..write('network: $network, ')
+          ..write('asset: $asset, ')
+          ..write('issuer: $issuer, ')
+          ..write('client: $client, ')
+          ..write('worker: $worker, ')
+          ..write('amountUnits: $amountUnits, ')
+          ..write('escrowAddress: $escrowAddress, ')
+          ..write('stage: $stage, ')
+          ..write('createHash: $createHash, ')
+          ..write('fundHash: $fundHash, ')
+          ..write('deliverHash: $deliverHash, ')
+          ..write('approveHash: $approveHash, ')
+          ..write('releaseHash: $releaseHash, ')
+          ..write('payoutUnits: $payoutUnits, ')
+          ..write('pendingHash: $pendingHash, ')
+          ..write('pendingAction: $pendingAction, ')
+          ..write('pendingSignedXdr: $pendingSignedXdr, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5337,6 +6441,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $DeliverableSubmissionsTable(this);
   late final $UserEncryptionKeysTable userEncryptionKeys =
       $UserEncryptionKeysTable(this);
+  late final $StellarJobsTable stellarJobs = $StellarJobsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5351,6 +6456,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     disputeCases,
     deliverableSubmissions,
     userEncryptionKeys,
+    stellarJobs,
   ];
 }
 
@@ -8084,6 +9190,504 @@ typedef $$UserEncryptionKeysTableProcessedTableManager =
       UserEncryptionKeyData,
       PrefetchHooks Function()
     >;
+typedef $$StellarJobsTableCreateCompanionBuilder =
+    StellarJobsCompanion Function({
+      required String id,
+      Value<String> network,
+      Value<String> asset,
+      Value<String> issuer,
+      required String client,
+      required String worker,
+      required BigInt amountUnits,
+      Value<String?> escrowAddress,
+      required StellarJobStage stage,
+      Value<String?> createHash,
+      Value<String?> fundHash,
+      Value<String?> deliverHash,
+      Value<String?> approveHash,
+      Value<String?> releaseHash,
+      Value<BigInt?> payoutUnits,
+      Value<String?> pendingHash,
+      Value<StellarJobAction?> pendingAction,
+      Value<String?> pendingSignedXdr,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$StellarJobsTableUpdateCompanionBuilder =
+    StellarJobsCompanion Function({
+      Value<String> id,
+      Value<String> network,
+      Value<String> asset,
+      Value<String> issuer,
+      Value<String> client,
+      Value<String> worker,
+      Value<BigInt> amountUnits,
+      Value<String?> escrowAddress,
+      Value<StellarJobStage> stage,
+      Value<String?> createHash,
+      Value<String?> fundHash,
+      Value<String?> deliverHash,
+      Value<String?> approveHash,
+      Value<String?> releaseHash,
+      Value<BigInt?> payoutUnits,
+      Value<String?> pendingHash,
+      Value<StellarJobAction?> pendingAction,
+      Value<String?> pendingSignedXdr,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$StellarJobsTableFilterComposer
+    extends Composer<_$AppDatabase, $StellarJobsTable> {
+  $$StellarJobsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get network => $composableBuilder(
+    column: $table.network,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get asset => $composableBuilder(
+    column: $table.asset,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get client => $composableBuilder(
+    column: $table.client,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get worker => $composableBuilder(
+    column: $table.worker,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<BigInt> get amountUnits => $composableBuilder(
+    column: $table.amountUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get escrowAddress => $composableBuilder(
+    column: $table.escrowAddress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<StellarJobStage, StellarJobStage, String>
+  get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get createHash => $composableBuilder(
+    column: $table.createHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fundHash => $composableBuilder(
+    column: $table.fundHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deliverHash => $composableBuilder(
+    column: $table.deliverHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get approveHash => $composableBuilder(
+    column: $table.approveHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get releaseHash => $composableBuilder(
+    column: $table.releaseHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<BigInt> get payoutUnits => $composableBuilder(
+    column: $table.payoutUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingHash => $composableBuilder(
+    column: $table.pendingHash,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<StellarJobAction?, StellarJobAction, String>
+  get pendingAction => $composableBuilder(
+    column: $table.pendingAction,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get pendingSignedXdr => $composableBuilder(
+    column: $table.pendingSignedXdr,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StellarJobsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StellarJobsTable> {
+  $$StellarJobsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get network => $composableBuilder(
+    column: $table.network,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get asset => $composableBuilder(
+    column: $table.asset,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issuer => $composableBuilder(
+    column: $table.issuer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get client => $composableBuilder(
+    column: $table.client,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get worker => $composableBuilder(
+    column: $table.worker,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<BigInt> get amountUnits => $composableBuilder(
+    column: $table.amountUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get escrowAddress => $composableBuilder(
+    column: $table.escrowAddress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get stage => $composableBuilder(
+    column: $table.stage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createHash => $composableBuilder(
+    column: $table.createHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fundHash => $composableBuilder(
+    column: $table.fundHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deliverHash => $composableBuilder(
+    column: $table.deliverHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get approveHash => $composableBuilder(
+    column: $table.approveHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get releaseHash => $composableBuilder(
+    column: $table.releaseHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<BigInt> get payoutUnits => $composableBuilder(
+    column: $table.payoutUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingHash => $composableBuilder(
+    column: $table.pendingHash,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingAction => $composableBuilder(
+    column: $table.pendingAction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingSignedXdr => $composableBuilder(
+    column: $table.pendingSignedXdr,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StellarJobsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StellarJobsTable> {
+  $$StellarJobsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get network =>
+      $composableBuilder(column: $table.network, builder: (column) => column);
+
+  GeneratedColumn<String> get asset =>
+      $composableBuilder(column: $table.asset, builder: (column) => column);
+
+  GeneratedColumn<String> get issuer =>
+      $composableBuilder(column: $table.issuer, builder: (column) => column);
+
+  GeneratedColumn<String> get client =>
+      $composableBuilder(column: $table.client, builder: (column) => column);
+
+  GeneratedColumn<String> get worker =>
+      $composableBuilder(column: $table.worker, builder: (column) => column);
+
+  GeneratedColumn<BigInt> get amountUnits => $composableBuilder(
+    column: $table.amountUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get escrowAddress => $composableBuilder(
+    column: $table.escrowAddress,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<StellarJobStage, String> get stage =>
+      $composableBuilder(column: $table.stage, builder: (column) => column);
+
+  GeneratedColumn<String> get createHash => $composableBuilder(
+    column: $table.createHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fundHash =>
+      $composableBuilder(column: $table.fundHash, builder: (column) => column);
+
+  GeneratedColumn<String> get deliverHash => $composableBuilder(
+    column: $table.deliverHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get approveHash => $composableBuilder(
+    column: $table.approveHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get releaseHash => $composableBuilder(
+    column: $table.releaseHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<BigInt> get payoutUnits => $composableBuilder(
+    column: $table.payoutUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pendingHash => $composableBuilder(
+    column: $table.pendingHash,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<StellarJobAction?, String>
+  get pendingAction => $composableBuilder(
+    column: $table.pendingAction,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pendingSignedXdr => $composableBuilder(
+    column: $table.pendingSignedXdr,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$StellarJobsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StellarJobsTable,
+          StellarJobRecord,
+          $$StellarJobsTableFilterComposer,
+          $$StellarJobsTableOrderingComposer,
+          $$StellarJobsTableAnnotationComposer,
+          $$StellarJobsTableCreateCompanionBuilder,
+          $$StellarJobsTableUpdateCompanionBuilder,
+          (
+            StellarJobRecord,
+            BaseReferences<_$AppDatabase, $StellarJobsTable, StellarJobRecord>,
+          ),
+          StellarJobRecord,
+          PrefetchHooks Function()
+        > {
+  $$StellarJobsTableTableManager(_$AppDatabase db, $StellarJobsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StellarJobsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StellarJobsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StellarJobsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> network = const Value.absent(),
+                Value<String> asset = const Value.absent(),
+                Value<String> issuer = const Value.absent(),
+                Value<String> client = const Value.absent(),
+                Value<String> worker = const Value.absent(),
+                Value<BigInt> amountUnits = const Value.absent(),
+                Value<String?> escrowAddress = const Value.absent(),
+                Value<StellarJobStage> stage = const Value.absent(),
+                Value<String?> createHash = const Value.absent(),
+                Value<String?> fundHash = const Value.absent(),
+                Value<String?> deliverHash = const Value.absent(),
+                Value<String?> approveHash = const Value.absent(),
+                Value<String?> releaseHash = const Value.absent(),
+                Value<BigInt?> payoutUnits = const Value.absent(),
+                Value<String?> pendingHash = const Value.absent(),
+                Value<StellarJobAction?> pendingAction = const Value.absent(),
+                Value<String?> pendingSignedXdr = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StellarJobsCompanion(
+                id: id,
+                network: network,
+                asset: asset,
+                issuer: issuer,
+                client: client,
+                worker: worker,
+                amountUnits: amountUnits,
+                escrowAddress: escrowAddress,
+                stage: stage,
+                createHash: createHash,
+                fundHash: fundHash,
+                deliverHash: deliverHash,
+                approveHash: approveHash,
+                releaseHash: releaseHash,
+                payoutUnits: payoutUnits,
+                pendingHash: pendingHash,
+                pendingAction: pendingAction,
+                pendingSignedXdr: pendingSignedXdr,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String> network = const Value.absent(),
+                Value<String> asset = const Value.absent(),
+                Value<String> issuer = const Value.absent(),
+                required String client,
+                required String worker,
+                required BigInt amountUnits,
+                Value<String?> escrowAddress = const Value.absent(),
+                required StellarJobStage stage,
+                Value<String?> createHash = const Value.absent(),
+                Value<String?> fundHash = const Value.absent(),
+                Value<String?> deliverHash = const Value.absent(),
+                Value<String?> approveHash = const Value.absent(),
+                Value<String?> releaseHash = const Value.absent(),
+                Value<BigInt?> payoutUnits = const Value.absent(),
+                Value<String?> pendingHash = const Value.absent(),
+                Value<StellarJobAction?> pendingAction = const Value.absent(),
+                Value<String?> pendingSignedXdr = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StellarJobsCompanion.insert(
+                id: id,
+                network: network,
+                asset: asset,
+                issuer: issuer,
+                client: client,
+                worker: worker,
+                amountUnits: amountUnits,
+                escrowAddress: escrowAddress,
+                stage: stage,
+                createHash: createHash,
+                fundHash: fundHash,
+                deliverHash: deliverHash,
+                approveHash: approveHash,
+                releaseHash: releaseHash,
+                payoutUnits: payoutUnits,
+                pendingHash: pendingHash,
+                pendingAction: pendingAction,
+                pendingSignedXdr: pendingSignedXdr,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StellarJobsTable, StellarJobRecord>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $StellarJobsTable,
+                    StellarJobRecord
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StellarJobsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StellarJobsTable,
+      StellarJobRecord,
+      $$StellarJobsTableFilterComposer,
+      $$StellarJobsTableOrderingComposer,
+      $$StellarJobsTableAnnotationComposer,
+      $$StellarJobsTableCreateCompanionBuilder,
+      $$StellarJobsTableUpdateCompanionBuilder,
+      (
+        StellarJobRecord,
+        BaseReferences<_$AppDatabase, $StellarJobsTable, StellarJobRecord>,
+      ),
+      StellarJobRecord,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8109,4 +9713,6 @@ class $AppDatabaseManager {
       );
   $$UserEncryptionKeysTableTableManager get userEncryptionKeys =>
       $$UserEncryptionKeysTableTableManager(_db, _db.userEncryptionKeys);
+  $$StellarJobsTableTableManager get stellarJobs =>
+      $$StellarJobsTableTableManager(_db, _db.stellarJobs);
 }

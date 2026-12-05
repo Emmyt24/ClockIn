@@ -5,11 +5,13 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../core/models/escrow_contract.dart';
 import '../../core/providers/app_providers.dart';
 import '../../core/services/sol_price_service.dart';
+import '../../core/stellar/stellar_mobile_api.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/app_header.dart';
 import '../../core/widgets/qr_scanner_sheet.dart';
 import 'contract_detail_screen.dart';
 import 'create_contract_screen.dart';
+import 'stellar_jobs_screen.dart';
 
 enum ContractFilter { all, employer, worker }
 
@@ -101,7 +103,18 @@ class _ContractsListScreenState extends ConsumerState<ContractsListScreen> {
                     }
                   : null,
             ),
-      body: contractsAsync.when(
+      body: Column(
+        children: [
+          if (StellarMobileApi.isAvailable)
+            ListTile(
+              leading: const Icon(Icons.payments_outlined),
+              title: const Text('Stellar jobs'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const StellarJobsScreen()),
+              ),
+            ),
+          Expanded(child: contractsAsync.when(
                 loading: () => const Center(
                   child: CircularProgressIndicator(color: AppColors.primary),
                 ),
@@ -141,7 +154,9 @@ class _ContractsListScreenState extends ConsumerState<ContractsListScreen> {
                   }
                   return _buildContractList(context, wallet.address, allContracts);
                 },
-              ),
+              )),
+        ],
+      ),
       floatingActionButton: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

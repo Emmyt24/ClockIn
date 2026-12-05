@@ -2,15 +2,13 @@
 
 > **Freelance work agreements and escrow on Android.**
 
-ClockIn is an open-source Android app for freelancers and clients to agree on work, hold payment in escrow, and settle when the work is approved. The current **Solana Devnet** workflow supports SOL, USDC, and test $SKR, with encrypted contract chat and deliverables and on-chain worker ratings. **Stellar USDC escrow is in development as a payment option inside ClockIn.**
+ClockIn is an open-source Android app for freelancers and clients to agree on work, hold payment in escrow, and settle when the work is approved. The **Solana Devnet** workflow supports SOL, USDC, and test $SKR, with encrypted contract chat and deliverables and on-chain worker ratings. Configured Android builds also offer **Stellar Testnet USDC** through Trustless Work’s Soroban escrow.
 
 [Solana Mobile hackathon demo](https://youtu.be/23zOQ4CJjik) · [Android hackathon APK](https://github.com/adewuyito/ClockIn/releases/latest) · [Solana verification](docs/VERIFICATION.md)
 
 ## Stellar escrow in ClockIn
 
-The goal is to give clients and workers a complete payment workflow inside the Android app. A client will create a job and fund it with Stellar USDC. The worker will mark the deliverable ready, and the client will approve it and release payment through a Soroban escrow. ClockIn will show the confirmed payout on the job, with a link to the Stellar transaction. Each party will authorize their own transactions with a Stellar wallet.
-
-On Stellar Testnet, the Android app currently verifies payout receipts. The browser demo exercises the Soroban escrow transactions during development. [Stellar Testnet setup and verification](docs/STELLAR_WAVE_PLAN.md)
+The client selects **Pay with Stellar USDC** in New Contract, checks both wallets, and signs escrow creation and funding in Varial. The worker opens the shared escrow in ClockIn and marks delivery ready. The client approves and releases it. The job displays a payout receipt after the Stellar payment is verified. [Android Testnet setup and device walkthrough](docs/STELLAR_ANDROID_TESTNET.md)
 
 ---
 
