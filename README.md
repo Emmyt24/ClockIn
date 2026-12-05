@@ -1,12 +1,16 @@
 # ClockIn
 
-> **Lock funds. Do the work. Get paid and reviewed — atomically.**
+> **Freelance work agreements and escrow on Android.**
 
-ClockIn is a mobile-first **P2P Work Contract & Escrow Protocol** built natively for the Solana Mobile Stack. It enables freelancers, gig workers, and clients to negotiate agreements, lock payment safely inside Program Derived Address (PDA) escrow vaults in **SOL, USDC, or $SKR**, communicate via **end-to-end encrypted contract chat**, and release payment in the same transaction that records the worker's rating on-chain. It runs on **Solana Devnet**; review notes and deliverables are stored through Irys's Devnet node.
+ClockIn is an open-source Android app for freelancers and clients to agree on work, hold payment in escrow, and settle when the work is approved. The current **Solana Devnet** workflow supports SOL, USDC, and test $SKR, with encrypted contract chat and deliverables and on-chain worker ratings. **Stellar USDC escrow is in development as a payment option inside ClockIn.**
 
-**Demo video:** https://youtu.be/23zOQ4CJjik · **Install (Android, Devnet):** [latest release](https://github.com/adewuyito/ClockIn/releases/latest) · **Verify the claims:** [`docs/VERIFICATION.md`](docs/VERIFICATION.md)
+[Solana Mobile hackathon demo](https://youtu.be/23zOQ4CJjik) · [Android hackathon APK](https://github.com/adewuyito/ClockIn/releases/latest) · [Solana verification](docs/VERIFICATION.md)
 
-The [Stellar Testnet companion](docs/STELLAR_WAVE_PLAN.md) documents the Soroban escrow demo and the Android receipt integration.
+## Stellar escrow in ClockIn
+
+The goal is to give clients and workers a complete payment workflow inside the Android app. A client will create a job and fund it with Stellar USDC. The worker will mark the deliverable ready, and the client will approve it and release payment through a Soroban escrow. ClockIn will show the confirmed payout on the job, with a link to the Stellar transaction. Each party will authorize their own transactions with a Stellar wallet.
+
+On Stellar Testnet, the Android app currently verifies payout receipts. The browser demo exercises the Soroban escrow transactions during development. [Stellar Testnet setup and verification](docs/STELLAR_WAVE_PLAN.md)
 
 ---
 
@@ -200,7 +204,7 @@ ClockIn/
 
 ---
 
-## Getting Started
+## Getting started with Solana Devnet
 
 ### Prerequisites
 - **Flutter SDK**: 3.29.x / Dart 3.7.x (via FVM)
