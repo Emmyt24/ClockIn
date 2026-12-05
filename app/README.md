@@ -39,7 +39,12 @@ flutter pub get
 flutter run            # on a connected Android device
 ```
 
-### Stellar Testnet wallet on Android
+### Stellar USDC payments on Android
+
+Follow the [Android Stellar Testnet walkthrough](../docs/STELLAR_ANDROID_TESTNET.md)
+to run the HTTPS escrow API and build ClockIn with both WalletConnect and the
+payment endpoint. The standalone wallet checks below can run with only the
+WalletConnect Project ID.
 
 Create a project in the [WalletConnect dashboard](https://dashboard.walletconnect.com/).
 Run a debug build on an Android phone with [Varial](https://varialwallet.com/) installed.

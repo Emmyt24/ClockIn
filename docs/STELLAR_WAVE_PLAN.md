@@ -1,6 +1,8 @@
 # ClockIn on Stellar Testnet
 
-Assessment dated December 4, 2026. The working branch is `stellar-wave`, based on the committed `dev` snapshot `075c9faade5033d500fefb7229a7813a21ef19b1`.
+For the in-app payment flow, use the [Android Stellar Testnet walkthrough](STELLAR_ANDROID_TESTNET.md).
+
+The assessment below records the December 4, 2026 browser prototype, based on the committed `dev` snapshot `075c9faade5033d500fefb7229a7813a21ef19b1`.
 
 ## Proposed first release
 
@@ -30,7 +32,7 @@ The [browser companion](../stellar/server.mjs) uses the Trustless Work Core API 
 
 Keep this milestone on Testnet. Before any mainnet release, document who can resolve a dispute, how funds can be recovered from an abandoned job, and how fees affect the final payout. Verify these flows with the configured provider. A native Soroban contract is a second option if ClockIn needs bilateral disputes and atomic settlement with reputation on Stellar. That approach gives ClockIn control over both rules and adds responsibility for contract authorization, storage lifetime, deployment, and security review. [Trustless Work release rules](https://docs.trustlesswork.com/trustless-work/api-rest/deploy/release-funds) · [Soroban storage and archival](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage)
 
-## Run the two-wallet demo
+## Run the browser prototype
 
 1. Create a key in the [current Trustless Work Backoffice](https://backoffice.trustlesswork.com/) and set `CLOCKIN_TRUSTLESS_WORK_API_KEY` in the server process environment. The server listens on loopback. If you have independently confirmed the provider’s current Testnet factory ID, set `CLOCKIN_STELLAR_FACTORY` to pin it.
 2. From the repository root, run `npm --prefix stellar start`. If the key is in a local environment file, use `node --env-file=/absolute/path/to/clockin-testnet.env stellar/server.mjs`. Open `http://127.0.0.1:8787` in a browser with the Varial (Freighter) extension on Stellar Testnet. Set up two test accounts with XLM for fees and trustlines for Circle’s Testnet USDC. The client needs enough test USDC to fund the agreement. [Testnet token setup](https://docs.trustlesswork.com/trustless-work/introduction/stellar-and-soroban-the-backbone-of-trustless-work/testnet-tokens)
@@ -47,7 +49,7 @@ Keep this milestone on Testnet. Before any mainnet release, document who can res
 
 ## Run the release verifier
 
-Use Node.js 22 or later and Stellar CLI 27.1.0 on `PATH`. From the repository root, run `npm --prefix stellar test` to exercise the offline XDR fixtures. After releasing a funded Testnet escrow, replace the placeholders in the command with the transaction hash, escrow contract ID, worker’s Stellar account, and expected net payout in USDC base units. For example, enter `10000000` for an expected payout of 1 USDC.
+Use Node.js 22.13 or later and Stellar CLI 27.1.0 on `PATH`. From the repository root, run `npm --prefix stellar ci` and `npm --prefix stellar test` to exercise the fixtures. After releasing a funded Testnet escrow, replace the placeholders in the command with the transaction hash, escrow contract ID, worker’s Stellar account, and expected net payout in USDC base units. For example, enter `10000000` for an expected payout of 1 USDC.
 
 ```bash
 npm --prefix stellar run verify-release -- '<hash>' '<escrow-contract-id>' '<worker-account>' '<net-base-units>'
