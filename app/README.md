@@ -39,6 +39,29 @@ flutter pub get
 flutter run            # on a connected Android device
 ```
 
+### Stellar Testnet wallet on Android
+
+Create a project in the [WalletConnect dashboard](https://dashboard.walletconnect.com/).
+Run a debug build on an Android phone with [Varial](https://varialwallet.com/) installed.
+
+```sh
+flutter run --dart-define=CLOCKIN_WALLETCONNECT_PROJECT_ID=YOUR_PROJECT_ID
+```
+
+1. Select **Testnet** in Varial. In ClockIn, open **Settings → Stellar wallet**, tap **Connect Varial**, and approve the connection.
+2. Return to ClockIn and check that its connected address matches Varial. To exercise signing, replace `G_ADDRESS` below with that public address. Use an account already funded on Testnet and the Stellar CLI with its Testnet network configured.
+
+   ```sh
+   stellar tx new manage-data --network testnet --source-account G_ADDRESS \
+     --data-name clockin-wallet-test --data-value 01 --build-only
+   ```
+
+3. Paste the unsigned transaction into **Unsigned Testnet XDR**, then tap **Sign Testnet transaction**. Approve in Varial and confirm that ClockIn displays **Testnet signature verified in ClockIn**. This check ends after signing and verification.
+4. Repeat with a declined signature. Then change the account or network in Varial and confirm that ClockIn prevents the original request from being accepted. A fresh ClockIn process asks you to reconnect.
+
+For the device check in [issue #1](https://github.com/StellarRep/ClockIn/issues/1),
+record the Android and Varial versions and the results of these steps.
+
 To try the full flow you need two wallets, one as the client and one as the worker. Two phones are easiest.
 
 ## Build an APK
