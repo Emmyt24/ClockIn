@@ -15,7 +15,7 @@ git clone https://github.com/adewuyito/ClockIn.git && cd ClockIn
 git checkout 00a58b70bc5f853583e759c53e69a4b11c2158c8
 ```
 
-Later commits change documentation and CI only, not the program or the app.
+The evidence below applies to the pinned October commit. The November `dev` baseline includes program and app changes (`150a661` and `3117aef`). Run the checks against the commit you plan to ship and record which build is deployed on Devnet.
 
 ## Source
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClockIn · Stellar Testnet</title>
+  <link rel="stylesheet" href="/clockin.css">
+  <script defer src="https://unpkg.com/@stellar/varial-sdk@7.0.0/build/index.min.js" integrity="sha384-lzvSjmEw9dH/7dv1rpOH1AVh8Mf27+S6hwGF2mUlWb/1n40fO8rKqJWc8HascKd7" crossorigin="anonymous"></script>
+  <script type="module" src="/companion.js"></script>
+</head>
+<body>
+  <header><strong>ClockIn</strong><span>Stellar Testnet</span></header>
+  <main>
+    <h1>Freelance escrow</h1>
+    <p>Fund one deliverable in test USDC. Switch between the client and worker accounts in your Stellar wallet.</p>
+    <section aria-labelledby="job-heading">
+      <h2 id="job-heading">Job details</h2>
+      <form id="job" autocomplete="off">
+        <label>Client’s Stellar account<input id="client" required placeholder="G…" spellcheck="false"></label>
+        <label>Worker’s Stellar account<input id="worker" required placeholder="G…" spellcheck="false"></label>
+        <label>Amount in test USDC<input id="amount" required inputmode="decimal" placeholder="10.00"></label>
+      </form>
+      <p id="escrow" class="address" hidden></p>
+    </section>
+    <section aria-labelledby="actions-heading">
+      <h2 id="actions-heading">Job progress</h2>
+      <ol id="steps"></ol>
+      <p id="setup" hidden></p>
+      <div class="actions">
+        <button id="advance" type="button" disabled>Open wallet</button>
+        <button id="check" type="button" class="secondary" hidden>Check transaction</button>
+        <button id="resend" type="button" class="secondary" hidden>Retry the same transaction</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="receipt" hidden aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading">Payment receipt</h2>
+      <form id="verify">
+        <label>Expected net payout in USDC<input id="net" required inputmode="decimal" placeholder="9.97"></label>
+        <button>Verify receipt</button>
+      </form>
+      <p id="receipt-status" role="status" aria-live="polite"></p>
+      <a id="explorer" target="_blank" rel="noopener noreferrer" hidden>View Stellar transaction</a>
+      <label id="share" hidden>Receipt to paste into ClockIn Android<textarea id="receipt-data" readonly rows="4"></textarea></label>
+      <button id="copy" type="button" class="secondary" hidden>Copy receipt</button>
+    </section>
+    <button id="new-job" type="button" class="secondary" hidden>Start another job</button>
+  </main>
+</body>
+</html>

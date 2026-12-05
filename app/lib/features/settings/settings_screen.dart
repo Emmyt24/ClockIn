@@ -12,6 +12,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_header.dart';
 import '../../core/widgets/devnet_setup_sheet.dart';
 import '../../core/widgets/seeker_logo.dart';
+import 'stellar_receipt_screen.dart';
 
 /// Screen 6: Settings & Network. Matches Stitch's "6. Settings & Network
 /// (Devnet)" screen, with real data used wherever the source design
@@ -62,6 +63,7 @@ class SettingsScreen extends ConsumerWidget {
     final wallet = ref.watch(walletStateProvider);
     final diagnosticsAsync = ref.watch(networkDiagnosticsProvider);
     final balanceAsync = ref.watch(walletBalanceProvider);
+    final stellarEndpoint = StellarReceiptScreen.configuredEndpoint;
 
     return Scaffold(
       appBar: AppHeader(
@@ -81,6 +83,18 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             _buildProtocolEnvironmentCard(context, diagnosticsAsync),
             const SizedBox(height: 20),
+            if (stellarEndpoint != null) ...[
+              ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: const Text('Verify a Stellar receipt'),
+                subtitle: const Text('Stellar Testnet'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => StellarReceiptScreen(endpoint: stellarEndpoint),
+                )),
+              ),
+              const SizedBox(height: 20),
+            ],
             if (wallet.isConnected) ...[
               _buildConnectedWalletSection(context, ref, wallet, balanceAsync),
               const SizedBox(height: 20),

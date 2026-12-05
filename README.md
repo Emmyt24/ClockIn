@@ -6,11 +6,13 @@ ClockIn is a mobile-first **P2P Work Contract & Escrow Protocol** built natively
 
 **Demo video:** https://youtu.be/23zOQ4CJjik · **Install (Android, Devnet):** [latest release](https://github.com/adewuyito/ClockIn/releases/latest) · **Verify the claims:** [`docs/VERIFICATION.md`](docs/VERIFICATION.md)
 
+The [Stellar Testnet companion](docs/STELLAR_WAVE_PLAN.md) documents the Soroban escrow demo and the Android receipt integration.
+
 ---
 
 ## What works today, and what does not
 
-Everything in this README runs on **Solana Devnet**. The full list, with where to check each item, is in [`docs/STATUS.md`](docs/STATUS.md).
+The features in this table run on **Solana Devnet**. The full list, with where to check each item, is in [`docs/STATUS.md`](docs/STATUS.md).
 
 | Works today | Built but switched off | Planned, not built |
 |---|---|---|
