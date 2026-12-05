@@ -7,12 +7,14 @@ import '../../core/providers/app_providers.dart';
 import '../../core/services/device_service.dart';
 import '../../core/services/encryption_key_registry.dart';
 import '../../core/solana/network_config.dart';
+import '../../core/stellar/stellar_wallet.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_header.dart';
 import '../../core/widgets/devnet_setup_sheet.dart';
 import '../../core/widgets/seeker_logo.dart';
 import 'stellar_receipt_screen.dart';
+import 'stellar_wallet_screen.dart';
 
 /// Screen 6: Settings & Network. Matches Stitch's "6. Settings & Network
 /// (Devnet)" screen, with real data used wherever the source design
@@ -83,6 +85,16 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             _buildProtocolEnvironmentCard(context, diagnosticsAsync),
             const SizedBox(height: 20),
+            if (StellarWallet.isAvailable)
+              ListTile(
+                leading: const Icon(Icons.account_balance_wallet_outlined),
+                title: const Text('Stellar wallet'),
+                subtitle: const Text('Stellar Testnet'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const StellarWalletScreen()),
+                ),
+              ),
             if (stellarEndpoint != null) ...[
               ListTile(
                 leading: const Icon(Icons.receipt_long_outlined),
