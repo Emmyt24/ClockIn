@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+import '../stellar/stellar_job.dart';
+
 part 'app_database.g.dart';
 
 /// Local cache for on-chain worker profiles.
@@ -153,6 +155,33 @@ class UserEncryptionKeys extends Table {
   Set<Column> get primaryKey => {walletAddress};
 }
 
+/// Stellar jobs use their own local identity and transaction history.
+@DataClassName('StellarJobRecord')
+class StellarJobs extends Table {
+  TextColumn get id => text()();
+  TextColumn get network => text().withDefault(const Constant(stellarTestnet))();
+  TextColumn get asset => text().withDefault(const Constant(stellarUsdc))();
+  TextColumn get issuer => text().withDefault(const Constant(stellarUsdcIssuer))();
+  TextColumn get client => text()();
+  TextColumn get worker => text()();
+  Int64Column get amountUnits => int64()();
+  TextColumn get escrowAddress => text().nullable().unique()();
+  TextColumn get stage => textEnum<StellarJobStage>()();
+  TextColumn get createHash => text().nullable()();
+  TextColumn get fundHash => text().nullable()();
+  TextColumn get deliverHash => text().nullable()();
+  TextColumn get approveHash => text().nullable()();
+  TextColumn get releaseHash => text().nullable()();
+  Int64Column get payoutUnits => int64().nullable()();
+  TextColumn get pendingHash => text().nullable()();
+  TextColumn get pendingAction => textEnum<StellarJobAction>().nullable()();
+  TextColumn get pendingSignedXdr => text().nullable()();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @DriftDatabase(tables: [
   WorkerProfiles,
   Reviews,
@@ -163,13 +192,14 @@ class UserEncryptionKeys extends Table {
   DisputeCases,
   DeliverableSubmissions,
   UserEncryptionKeys,
+  StellarJobs,
 ])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
       : super(executor ?? driftDatabase(name: 'clockin_db'));
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -226,6 +256,9 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 14) {
             await customStatement('DROP TABLE IF EXISTS draft_reviews');
+          }
+          if (from < 15) {
+            await m.createTable(stellarJobs);
           }
         },
       );
